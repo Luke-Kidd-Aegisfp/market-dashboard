@@ -20,6 +20,7 @@ import datetime as dt
 import io
 import json
 import math
+import os
 import random
 import sys
 import time
@@ -40,7 +41,7 @@ MACRO_SINCE = 1990
 # Low-level helpers
 # ----------------------------------------------------------------------------
 
-def http_get(url, tries=2, timeout=15):
+def http_get(url, tries=2, timeout=20):
     last = None
     for i in range(tries):
         try:
@@ -95,16 +96,26 @@ def yoy(series, lag):
 # ----------------------------------------------------------------------------
 
 def fred(series_id):
-    url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series_id
-    text = http_get(url).decode("utf-8-sig", errors="replace")
-    rows = list(csv.reader(io.StringIO(text)))
+    """Uses the FRED API if a FRED_API_KEY is set, else the public CSV download."""
+    key = os.environ.get("FRED_API_KEY", "").strip()
     out = []
-    for r in rows[1:]:
-        if len(r) < 2:
-            continue
-        d, v = parse_date(r[0]), to_float(r[1])
-        if d and v is not None:
-            out.append((d, v))
+    if key:
+        url = ("https://api.stlouisfed.org/fred/series/observations?series_id="
+               + series_id + "&api_key=" + key + "&file_type=json")
+        data = json.loads(http_get(url, timeout=60))
+        for o in data.get("observations", []):
+            d, v = parse_date(o["date"]), to_float(o["value"])
+            if d and v is not None:
+                out.append((d, v))
+    else:
+        url = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + series_id
+        text = http_get(url, tries=3, timeout=60).decode("utf-8-sig", errors="replace")
+        for r in list(csv.reader(io.StringIO(text)))[1:]:
+            if len(r) < 2:
+                continue
+            d, v = parse_date(r[0]), to_float(r[1])
+            if d and v is not None:
+                out.append((d, v))
     if not out:
         raise RuntimeError(f"FRED {series_id}: no data")
     return sorted(out)
@@ -140,11 +151,11 @@ def yahoo(symbol):
     res = data["chart"]["result"][0]
     ts = res["timestamp"]
     closes = res["indicators"]["quote"][0]["close"]
-    out = [(dt.datetime.utcfromtimestamp(t).date(), c) for t, c in zip(ts, closes) if c is not None]
+    out = [(dt.datetime.fromtimestamp(t, dt.timezone.utc).date(), c) for t, c in zip(ts, closes) if c is not None]
     meta = res.get("meta", {})
     px, t = meta.get("regularMarketPrice"), meta.get("regularMarketTime")
     if px and t:
-        d = dt.datetime.utcfromtimestamp(t).date()
+        d = dt.datetime.fromtimestamp(t, dt.timezone.utc).date()
         if out and (out[-1][0].year, out[-1][0].month) == (d.year, d.month):
             out[-1] = (d, px)  # replace this month's partial bar with the latest price
         else:
@@ -286,17 +297,17 @@ def sources():
         label="S&P 500", src="Yahoo Finance (unofficial feed)", url="https://finance.yahoo.com/quote/%5EGSPC/")
     # --- Global ------------------------------------------------------------
     S[("inflation", "world")] = dict(
-        fetch=lambda: imf("PCPIPCH"), freq="annual", since=MACRO_SINCE,
-        label="World consumer prices, annual average % change (latest year is an IMF estimate)",
-        src="IMF World Economic Outlook", url="https://www.imf.org/external/datamapper/PCPIPCH@WEO/WEOWORLD")
+        fetch=lambda: worldbank("WLD", "FP.CPI.TOTL.ZG"), freq="annual", since=MACRO_SINCE,
+        label="World consumer price inflation, annual %", src="World Bank",
+        url="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W")
     S[("cash", "world")] = dict(
         fetch=major_central_banks_avg, freq="monthly", since=2000,
         label="Average policy rate of five major central banks",
         src="FRED (Fed, ECB, BoE, BoJ, BoC)", url="https://fred.stlouisfed.org/")
     S[("gdp", "world")] = dict(
-        fetch=lambda: imf("NGDP_RPCH"), freq="annual", since=MACRO_SINCE,
-        label="World real GDP growth (latest year is an IMF estimate)",
-        src="IMF World Economic Outlook", url="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/WEOWORLD")
+        fetch=lambda: worldbank("WLD", "NY.GDP.MKTP.KD.ZG"), freq="annual", since=MACRO_SINCE,
+        label="World real GDP growth, annual %", src="World Bank",
+        url="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W")
     S[("unemployment", "world")] = dict(
         fetch=lambda: worldbank("WLD", "SL.UEM.TOTL.ZS"), freq="annual", since=MACRO_SINCE,
         label="World unemployment rate (ILO modelled estimate)", src="World Bank",
