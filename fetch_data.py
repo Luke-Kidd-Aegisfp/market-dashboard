@@ -198,28 +198,47 @@ def first_working(*fetchers):
 
 
 def major_central_banks_avg():
-    """Simple average of the policy rates of five major central banks."""
+    """Average of the policy (or closest overnight) rates of five major central banks.
+
+    Each bank has a list of candidate FRED series, tried in order. A series is
+    skipped if its latest reading is more than MAX_AGE_DAYS old, so a stale feed
+    can never drag the average back to an out-of-date month.
+    """
+    MAX_AGE_DAYS = 120
     comps = {
-        "Fed": [lambda: fred("FEDFUNDS")],
-        "ECB": [lambda: fred("ECBDFR")],
-        "BoE": [lambda: fred("BOERUKM"), lambda: fred("IRSTCB01GBM156N")],
-        "BoJ": [lambda: fred("IRSTCB01JPM156N")],
-        "BoC": [lambda: fred("IRSTCB01CAM156N")],
+        "Fed": ["FEDFUNDS"],
+        "ECB": ["ECBDFR"],
+        "BoE": ["IUDSOIA", "IRSTCI01GBM156N", "BOERUKM", "IRSTCB01GBM156N"],
+        "BoJ": ["IRSTCI01JPM156N", "IRSTCB01JPM156N"],
+        "BoC": ["IRSTCI01CAM156N", "IRSTCB01CAM156N"],
     }
     monthly, used, missed = {}, [], []
-    for name, fs in comps.items():
-        try:
-            s = first_working(*fs)
-        except Exception:  # noqa: BLE001
+    for name, ids in comps.items():
+        got = None
+        for sid in ids:
+            try:
+                ser = fred(sid)
+            except Exception as e:  # noqa: BLE001
+                print(f"        {name}: {sid} failed ({e})")
+                continue
+            age = (TODAY - ser[-1][0]).days
+            if age > MAX_AGE_DAYS:
+                print(f"        {name}: {sid} is out of date (last reading {ser[-1][0]}), skipped")
+                continue
+            got = (sid, ser)
+            break
+        if not got:
             missed.append(name)
             continue
+        sid, ser = got
+        print(f"        {name}: using {sid}, latest {ser[-1][1]:.2f} on {ser[-1][0]}")
         m = {}
-        for d, v in s:  # last reading in each month wins
+        for d, v in ser:  # last reading in each month wins
             m[(d.year, d.month)] = v
         monthly[name] = m
         used.append(name)
     if len(used) < 3:
-        raise RuntimeError("fewer than 3 central bank series available")
+        raise RuntimeError("fewer than 3 up-to-date central bank series available")
     months = sorted({k for m in monthly.values() for k in m})
     state, out = {}, []
     for ym in months:
@@ -230,7 +249,8 @@ def major_central_banks_avg():
                  for n in used)
         if ok:
             out.append((month_end(*ym), sum(state[n][1] for n in used) / len(used)))
-    return out, f"Average of {', '.join(used)}" + (f" (unavailable: {', '.join(missed)})" if missed else "")
+    note = f"Average of {', '.join(used)}" + (f" (unavailable: {', '.join(missed)})" if missed else "")
+    return out, note
 
 # ----------------------------------------------------------------------------
 # Indicator / region configuration
@@ -302,7 +322,7 @@ def sources():
         url="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W")
     S[("cash", "world")] = dict(
         fetch=major_central_banks_avg, freq="monthly", since=2000,
-        label="Average policy rate of five major central banks",
+        label="Average policy or overnight rate of five major central banks",
         src="FRED (Fed, ECB, BoE, BoJ, BoC)", url="https://fred.stlouisfed.org/")
     S[("gdp", "world")] = dict(
         fetch=lambda: worldbank("WLD", "NY.GDP.MKTP.KD.ZG"), freq="annual", since=MACRO_SINCE,
