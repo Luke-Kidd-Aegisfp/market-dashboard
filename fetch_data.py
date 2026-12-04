@@ -61,7 +61,7 @@ def month_end(y, m):
 
 def parse_date(s):
     s = s.strip()
-    for fmt in ("%d-%b-%Y", "%b-%Y", "%Y-%m-%d", "%d/%m/%Y", "%b %Y", "%Y"):
+    for fmt in ("%d-%b-%Y", "%d %b %Y", "%b-%Y", "%Y-%m-%d", "%d/%m/%Y", "%b %Y", "%Y"):
         try:
             d = dt.datetime.strptime(s, fmt).date()
             return d
@@ -142,6 +142,30 @@ def rba(table, series_id):
     if not out:
         raise RuntimeError(f"RBA {table}/{series_id}: no data")
     return sorted(out)
+
+
+def rba_cash_rate_target():
+    """Official cash rate target from RBA Table A2 (one row per decision).
+
+    The target is a step function, so it is expanded to one reading per
+    month-end, plus a final reading for today showing the current target.
+    """
+    changes = sorted(rba("a2", "ARBAMPCNCRT"))
+    out, idx, cur = [], 0, None
+    y, m = changes[0][0].year, changes[0][0].month
+    while month_end(y, m) < TODAY:
+        me = month_end(y, m)
+        while idx < len(changes) and changes[idx][0] <= me:
+            cur = changes[idx][1]
+            idx += 1
+        if cur is not None:
+            out.append((me, cur))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    while idx < len(changes) and changes[idx][0] <= TODAY:
+        cur = changes[idx][1]
+        idx += 1
+    out.append((TODAY, cur))
+    return out
 
 
 def yahoo(symbol):
@@ -280,10 +304,9 @@ def sources():
         label="CPI, year-ended % change (calculated from the RBA's CPI index)",
         src="RBA Table G1 (ABS data)", url="https://www.rba.gov.au/statistics/tables/#prices-inflation")
     S[("cash", "au")] = dict(
-        fetch=lambda: first_working(lambda: rba("f1", "FIRMMCRT"), lambda: rba("f1.1", "FIRMMCRT")),
-        freq="monthly", since=MACRO_SINCE,
-        label="RBA cash rate target", src="RBA Table F1",
-        url="https://www.rba.gov.au/statistics/cash-rate/")
+        fetch=rba_cash_rate_target, freq="daily", since=MACRO_SINCE,
+        label="RBA cash rate target (current target, and month-end history)",
+        src="RBA Table A2", url="https://www.rba.gov.au/statistics/cash-rate/")
     S[("gdp", "au")] = dict(
         fetch=lambda: yoy(rba("h1", "GGDPCVGDP"), 4), freq="quarterly", since=MACRO_SINCE,
         label="GDP, chain volume, year-ended % change (calculated)",
