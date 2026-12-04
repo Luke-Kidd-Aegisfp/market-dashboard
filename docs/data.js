@@ -1,15 +1,7 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-04T05:11:35+00:00",
+ "generated_at": "2026-12-04T05:39:41+00:00",
  "sample": false,
- "failures": [
-  "inflation.us: GET failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCNS (The read operation timed out)",
-  "inflation.world: GET failed: https://www.imf.org/external/datamapper/api/v1/PCPIPCH/WEOWORLD (HTTP Error 403: Forbidden)",
-  "cash.us: GET failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=FEDFUNDS (The read operation timed out)",
-  "cash.world: fewer than 3 central bank series available",
-  "gdp.us: GET failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDPC1 (The read operation timed out)",
-  "gdp.world: GET failed: https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/WEOWORLD (HTTP Error 403: Forbidden)",
-  "unemployment.us: GET failed: https://fred.stlouisfed.org/graph/fredgraph.csv?id=UNRATE (The read operation timed out)"
- ],
+ "failures": [],
  "regions": [
   {
    "id": "au",
@@ -113,140 +105,131 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#prices-inflation"
   },
   "inflation.us": {
-   "value": 3.9821,
-   "as_at": "2026-11-30",
+   "value": 3.9135,
+   "as_at": "2026-10-01",
    "freq": "monthly",
-   "ago": {
-    "value": 2.9997,
-    "date": "2025-11-30"
-   },
+   "ago": null,
    "low": {
-    "value": 1.0283,
-    "date": "1997-04-30"
+    "value": -2.0972,
+    "date": "2009-07-01"
    },
    "high": {
-    "value": 5.314,
-    "date": "1999-11-30"
+    "value": 9.0598,
+    "date": "2022-06-01"
    },
-   "pct": 86.1,
+   "pct": 85.1,
    "since": 1990,
-   "n": 443,
+   "n": 441,
    "recent": [
     [
-     "2025-11-30",
-     2.9997
+     "2025-11-01",
+     2.6794
     ],
     [
-     "2025-12-31",
-     3.4771
+     "2025-12-01",
+     2.7135
     ],
     [
-     "2026-01-31",
-     3.6479
+     "2026-01-01",
+     3.0567
     ],
     [
-     "2026-02-28",
-     3.8081
+     "2026-02-01",
+     2.869
     ],
     [
-     "2026-03-31",
-     3.6841
+     "2026-03-01",
+     3.4884
     ],
     [
-     "2026-04-30",
-     3.5544
+     "2026-04-01",
+     4.1342
     ],
     [
-     "2026-05-31",
-     4.0288
+     "2026-05-01",
+     4.4664
     ],
     [
-     "2026-06-30",
-     3.9392
+     "2026-06-01",
+     3.8844
     ],
     [
-     "2026-07-31",
-     3.9661
+     "2026-07-01",
+     3.5209
     ],
     [
-     "2026-08-31",
-     4.1788
+     "2026-08-01",
+     3.6936
     ],
     [
-     "2026-09-30",
-     4.2257
+     "2026-09-01",
+     4.0015
     ],
     [
-     "2026-10-31",
-     4.3111
-    ],
-    [
-     "2026-11-30",
-     3.9821
+     "2026-10-01",
+     3.9135
     ]
    ],
    "label": "CPI-U, all items, year-ended % change (calculated)",
    "source": "FRED / US BLS",
-   "url": "https://fred.stlouisfed.org/series/CPIAUCNS",
-   "stale": true
+   "url": "https://fred.stlouisfed.org/series/CPIAUCNS"
   },
   "inflation.world": {
-   "value": 0.05,
-   "as_at": "2026-01-31",
+   "value": 3.0414,
+   "as_at": "2025-12-31",
    "freq": "annual",
    "ago": {
-    "value": 0.2254,
-    "date": "2025-01-31"
+    "value": 3.0145,
+    "date": "2024-12-31"
    },
    "low": {
-    "value": 0.05,
-    "date": "2021-01-31"
+    "value": 1.437,
+    "date": "2015-12-31"
    },
    "high": {
-    "value": 6.5679,
-    "date": "2004-01-31"
+    "value": 10.2479,
+    "date": "1994-12-31"
    },
-   "pct": 5.4,
+   "pct": 34.7,
    "since": 1990,
-   "n": 37,
+   "n": 36,
    "recent": [
     [
-     "2019-01-31",
-     1.9688
+     "2018-12-31",
+     2.4508
     ],
     [
-     "2020-01-31",
-     0.6712
+     "2019-12-31",
+     2.2168
     ],
     [
-     "2021-01-31",
-     0.05
+     "2020-12-31",
+     1.9198
     ],
     [
-     "2022-01-31",
-     0.05
+     "2021-12-31",
+     3.4677
     ],
     [
-     "2023-01-31",
-     0.05
+     "2022-12-31",
+     8.0028
     ],
     [
-     "2024-01-31",
-     1.1125
+     "2023-12-31",
+     5.7332
     ],
     [
-     "2025-01-31",
-     0.2254
+     "2024-12-31",
+     3.0145
     ],
     [
-     "2026-01-31",
-     0.05
+     "2025-12-31",
+     3.0414
     ]
    ],
-   "label": "World consumer prices, annual average % change (latest year is an IMF estimate)",
-   "source": "IMF World Economic Outlook",
-   "url": "https://www.imf.org/external/datamapper/PCPIPCH@WEO/WEOWORLD",
-   "stale": true
+   "label": "World consumer price inflation, annual %",
+   "source": "World Bank",
+   "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W"
   },
   "cash.au": {
    "value": 4.83,
@@ -326,160 +309,159 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/cash-rate/"
   },
   "cash.us": {
-   "value": 4.1836,
-   "as_at": "2026-11-30",
+   "value": 3.88,
+   "as_at": "2026-11-01",
    "freq": "monthly",
    "ago": {
-    "value": 2.8108,
-    "date": "2025-11-30"
+    "value": 3.88,
+    "date": "2025-11-01"
    },
    "low": {
-    "value": 1.95,
-    "date": "2016-10-31"
+    "value": 0.05,
+    "date": "2020-04-01"
    },
    "high": {
-    "value": 6.0803,
-    "date": "1993-04-30"
+    "value": 8.29,
+    "date": "1990-06-01"
    },
-   "pct": 66.3,
+   "pct": 60.2,
    "since": 1990,
    "n": 443,
    "recent": [
     [
-     "2025-11-30",
-     2.8108
+     "2025-11-01",
+     3.88
     ],
     [
-     "2025-12-31",
-     3.1928
+     "2025-12-01",
+     3.72
     ],
     [
-     "2026-01-31",
-     3.3859
+     "2026-01-01",
+     3.64
     ],
     [
-     "2026-02-28",
-     3.2199
+     "2026-02-01",
+     3.64
     ],
     [
-     "2026-03-31",
-     3.5629
+     "2026-03-01",
+     3.64
     ],
     [
-     "2026-04-30",
-     3.535
+     "2026-04-01",
+     3.64
     ],
     [
-     "2026-05-31",
-     3.8164
+     "2026-05-01",
+     3.63
     ],
     [
-     "2026-06-30",
-     4.0449
+     "2026-06-01",
+     3.63
     ],
     [
-     "2026-07-31",
-     4.3715
+     "2026-07-01",
+     3.63
     ],
     [
-     "2026-08-31",
-     4.0328
+     "2026-08-01",
+     3.63
     ],
     [
-     "2026-09-30",
-     4.0493
+     "2026-09-01",
+     3.75
     ],
     [
-     "2026-10-31",
-     3.8393
+     "2026-10-01",
+     3.88
     ],
     [
-     "2026-11-30",
-     4.1836
+     "2026-11-01",
+     3.88
     ]
    ],
    "label": "Federal funds effective rate (monthly average)",
    "source": "FRED / Federal Reserve",
-   "url": "https://fred.stlouisfed.org/series/FEDFUNDS",
-   "stale": true
+   "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 3.9386,
-   "as_at": "2026-11-30",
+   "value": 0.36,
+   "as_at": "2017-04-30",
    "freq": "monthly",
    "ago": {
-    "value": 5.06,
-    "date": "2025-11-30"
+    "value": 0.304,
+    "date": "2016-04-30"
    },
    "low": {
-    "value": 2.641,
-    "date": "2020-01-31"
+    "value": 0.26,
+    "date": "2016-08-31"
    },
    "high": {
-    "value": 5.9965,
-    "date": "2024-11-30"
+    "value": 4.552,
+    "date": "2000-10-31"
    },
-   "pct": 49.4,
+   "pct": 20.0,
    "since": 2000,
-   "n": 323,
+   "n": 208,
    "recent": [
     [
-     "2025-11-30",
-     5.06
+     "2016-04-30",
+     0.304
     ],
     [
-     "2025-12-31",
-     5.2369
+     "2016-05-31",
+     0.304
     ],
     [
-     "2026-01-31",
-     5.2783
+     "2016-06-30",
+     0.306
     ],
     [
-     "2026-02-28",
-     5.2695
+     "2016-07-31",
+     0.308
     ],
     [
-     "2026-03-31",
-     5.3867
+     "2016-08-31",
+     0.26
     ],
     [
-     "2026-04-30",
-     5.2093
+     "2016-09-30",
+     0.26
     ],
     [
-     "2026-05-31",
-     4.9317
+     "2016-10-31",
+     0.26
     ],
     [
-     "2026-06-30",
-     4.4217
+     "2016-11-30",
+     0.262
     ],
     [
-     "2026-07-31",
-     4.3247
+     "2016-12-31",
+     0.288
     ],
     [
-     "2026-08-31",
-     4.4575
+     "2017-01-31",
+     0.31
     ],
     [
-     "2026-09-30",
-     4.1776
+     "2017-02-28",
+     0.312
     ],
     [
-     "2026-10-31",
-     3.9226
+     "2017-03-31",
+     0.338
     ],
     [
-     "2026-11-30",
-     3.9386
+     "2017-04-30",
+     0.36
     ]
    ],
    "label": "Average policy rate of five major central banks",
    "source": "FRED (Fed, ECB, BoE, BoJ, BoC)",
    "url": "https://fred.stlouisfed.org/",
-   "stale": true
+   "note": "Average of Fed, ECB, BoE, BoJ, BoC"
   },
   "gdp.au": {
    "value": 1.9092,
@@ -527,108 +509,106 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#output-and-income"
   },
   "gdp.us": {
-   "value": 5.0162,
-   "as_at": "2026-10-31",
+   "value": 2.2902,
+   "as_at": "2026-09-30",
    "freq": "quarterly",
    "ago": {
-    "value": 5.9936,
-    "date": "2025-10-31"
+    "value": 2.6007,
+    "date": "2025-09-30"
    },
    "low": {
-    "value": -0.1627,
-    "date": "1995-01-31"
+    "value": -7.3986,
+    "date": "2020-06-30"
    },
    "high": {
-    "value": 6.7258,
-    "date": "2023-01-31"
+    "value": 12.5594,
+    "date": "2021-06-30"
    },
-   "pct": 84.1,
+   "pct": 39.1,
    "since": 1990,
-   "n": 148,
+   "n": 147,
    "recent": [
     [
-     "2025-10-31",
-     5.9936
+     "2025-09-30",
+     2.6007
     ],
     [
-     "2026-01-31",
-     5.9179
+     "2025-12-31",
+     2.046
     ],
     [
-     "2026-04-30",
-     5.3455
+     "2026-03-31",
+     2.6392
     ],
     [
-     "2026-07-31",
-     4.8924
+     "2026-06-30",
+     2.1916
     ],
     [
-     "2026-10-31",
-     5.0162
+     "2026-09-30",
+     2.2902
     ]
    ],
    "label": "Real GDP, year-ended % change (calculated)",
    "source": "FRED / US BEA",
-   "url": "https://fred.stlouisfed.org/series/GDPC1",
-   "stale": true
+   "url": "https://fred.stlouisfed.org/series/GDPC1"
   },
   "gdp.world": {
-   "value": 3.4081,
-   "as_at": "2026-01-31",
+   "value": 2.9213,
+   "as_at": "2025-12-31",
    "freq": "annual",
    "ago": {
-    "value": 3.6738,
-    "date": "2025-01-31"
+    "value": 2.9,
+    "date": "2024-12-31"
    },
    "low": {
-    "value": 2.4378,
-    "date": "1990-01-31"
+    "value": -2.8862,
+    "date": "2020-12-31"
    },
    "high": {
-    "value": 8.149,
-    "date": "2003-01-31"
+    "value": 6.4851,
+    "date": "2021-12-31"
    },
-   "pct": 25.7,
+   "pct": 45.8,
    "since": 1990,
-   "n": 37,
+   "n": 36,
    "recent": [
     [
-     "2019-01-31",
-     4.3977
+     "2018-12-31",
+     3.2866
     ],
     [
-     "2020-01-31",
-     2.949
+     "2019-12-31",
+     2.6803
     ],
     [
-     "2021-01-31",
-     3.2827
+     "2020-12-31",
+     -2.8862
     ],
     [
-     "2022-01-31",
-     2.7021
+     "2021-12-31",
+     6.4851
     ],
     [
-     "2023-01-31",
-     2.7095
+     "2022-12-31",
+     3.44
     ],
     [
-     "2024-01-31",
-     3.7964
+     "2023-12-31",
+     2.8594
     ],
     [
-     "2025-01-31",
-     3.6738
+     "2024-12-31",
+     2.9
     ],
     [
-     "2026-01-31",
-     3.4081
+     "2025-12-31",
+     2.9213
     ]
    ],
-   "label": "World real GDP growth (latest year is an IMF estimate)",
-   "source": "IMF World Economic Outlook",
-   "url": "https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/WEOWORLD",
-   "stale": true
+   "label": "World real GDP growth, annual %",
+   "source": "World Bank",
+   "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W"
   },
   "unemployment.au": {
    "value": 4.9,
@@ -708,82 +688,74 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#labour-market"
   },
   "unemployment.us": {
-   "value": 6.0377,
-   "as_at": "2026-11-30",
+   "value": 4.1,
+   "as_at": "2026-10-01",
    "freq": "monthly",
-   "ago": {
-    "value": 6.7228,
-    "date": "2025-11-30"
-   },
+   "ago": null,
    "low": {
-    "value": 4.4197,
-    "date": "1999-10-31"
+    "value": 3.4,
+    "date": "2023-04-01"
    },
    "high": {
-    "value": 8.0655,
-    "date": "1995-06-30"
+    "value": 14.8,
+    "date": "2020-04-01"
    },
-   "pct": 58.8,
+   "pct": 16.9,
    "since": 1990,
-   "n": 443,
+   "n": 441,
    "recent": [
     [
-     "2025-11-30",
-     6.7228
+     "2025-11-01",
+     4.5
     ],
     [
-     "2025-12-31",
-     6.5916
+     "2025-12-01",
+     4.4
     ],
     [
-     "2026-01-31",
-     6.4165
+     "2026-01-01",
+     4.3
     ],
     [
-     "2026-02-28",
-     6.2855
+     "2026-02-01",
+     4.4
     ],
     [
-     "2026-03-31",
-     6.4711
+     "2026-03-01",
+     4.3
     ],
     [
-     "2026-04-30",
-     6.44
+     "2026-04-01",
+     4.3
     ],
     [
-     "2026-05-31",
-     6.0108
+     "2026-05-01",
+     4.3
     ],
     [
-     "2026-06-30",
-     6.023
+     "2026-06-01",
+     4.2
     ],
     [
-     "2026-07-31",
-     6.1264
+     "2026-07-01",
+     4.1
     ],
     [
-     "2026-08-31",
-     5.4846
+     "2026-08-01",
+     4.1
     ],
     [
-     "2026-09-30",
-     5.734
+     "2026-09-01",
+     4.2
     ],
     [
-     "2026-10-31",
-     5.657
-    ],
-    [
-     "2026-11-30",
-     6.0377
+     "2026-10-01",
+     4.1
     ]
    ],
    "label": "Unemployment rate, seasonally adjusted",
    "source": "FRED / US BLS",
-   "url": "https://fred.stlouisfed.org/series/UNRATE",
-   "stale": true
+   "url": "https://fred.stlouisfed.org/series/UNRATE"
   },
   "unemployment.world": {
    "value": 4.7913,
@@ -843,7 +815,7 @@ window.MARKET_DATA = {
    "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W"
   },
   "shares.au": {
-   "value": 9158.8,
+   "value": 9161.9,
    "as_at": "2026-12-04",
    "freq": "daily",
    "ago": {
@@ -916,11 +888,11 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-04",
-     9158.8
+     9161.9
     ]
    ],
-   "ret12": 5.1,
-   "from_high": -0.43,
+   "ret12": 5.14,
+   "from_high": -0.4,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
