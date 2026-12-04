@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-04T05:56:58+00:00",
+ "generated_at": "2026-12-04T06:03:43+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -29,6 +29,14 @@ window.MARKET_DATA = {
    "id": "cash",
    "name": "Cash rate",
    "sub": "Central bank policy interest rate",
+   "unit": "%",
+   "dp": 2,
+   "kind": "rate"
+  },
+  {
+   "id": "bonds",
+   "name": "10-year government bond yield",
+   "sub": "What governments pay to borrow for 10 years",
    "unit": "%",
    "dp": 2,
    "kind": "rate"
@@ -466,6 +474,246 @@ window.MARKET_DATA = {
    "source": "FRED (Fed, ECB, BoE, BoJ, BoC)",
    "url": "https://fred.stlouisfed.org/",
    "note": "Average of Fed, ECB, BoE, BoJ, BoC"
+  },
+  "bonds.au": {
+   "value": 4.917,
+   "as_at": "2026-12-02",
+   "freq": "daily",
+   "ago": {
+    "value": 4.511,
+    "date": "2025-11-28"
+   },
+   "low": {
+    "value": 0.755,
+    "date": "2020-03-31"
+   },
+   "high": {
+    "value": 13.78,
+    "date": "1990-04-01"
+   },
+   "pct": 41.7,
+   "since": 1990,
+   "n": 445,
+   "recent": [
+    [
+     "2025-11-28",
+     4.511
+    ],
+    [
+     "2025-12-31",
+     4.74
+    ],
+    [
+     "2026-01-30",
+     4.799
+    ],
+    [
+     "2026-02-27",
+     4.646
+    ],
+    [
+     "2026-03-31",
+     4.972
+    ],
+    [
+     "2026-04-30",
+     5.067
+    ],
+    [
+     "2026-05-29",
+     4.838
+    ],
+    [
+     "2026-06-30",
+     4.734
+    ],
+    [
+     "2026-07-31",
+     4.942
+    ],
+    [
+     "2026-08-31",
+     5.085
+    ],
+    [
+     "2026-09-30",
+     5.344
+    ],
+    [
+     "2026-10-30",
+     5.115
+    ],
+    [
+     "2026-11-30",
+     4.852
+    ],
+    [
+     "2026-12-02",
+     4.917
+    ]
+   ],
+   "label": "Australian Government 10-year bond yield (RBA; OECD data before 2013)",
+   "source": "RBA Table F2",
+   "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
+  },
+  "bonds.us": {
+   "value": 5.07,
+   "as_at": "2026-12-02",
+   "freq": "daily",
+   "ago": {
+    "value": 4.02,
+    "date": "2025-11-28"
+   },
+   "low": {
+    "value": 0.55,
+    "date": "2020-07-31"
+   },
+   "high": {
+    "value": 9.04,
+    "date": "1990-04-30"
+   },
+   "pct": 68.8,
+   "since": 1990,
+   "n": 444,
+   "recent": [
+    [
+     "2025-11-28",
+     4.02
+    ],
+    [
+     "2025-12-31",
+     4.18
+    ],
+    [
+     "2026-01-30",
+     4.26
+    ],
+    [
+     "2026-02-27",
+     3.97
+    ],
+    [
+     "2026-03-31",
+     4.3
+    ],
+    [
+     "2026-04-30",
+     4.4
+    ],
+    [
+     "2026-05-29",
+     4.45
+    ],
+    [
+     "2026-06-30",
+     4.44
+    ],
+    [
+     "2026-07-31",
+     4.75
+    ],
+    [
+     "2026-08-31",
+     4.75
+    ],
+    [
+     "2026-09-30",
+     5.29
+    ],
+    [
+     "2026-10-30",
+     4.94
+    ],
+    [
+     "2026-11-30",
+     4.93
+    ],
+    [
+     "2026-12-02",
+     5.07
+    ]
+   ],
+   "label": "US Treasury 10-year constant maturity yield",
+   "source": "FRED / Federal Reserve",
+   "url": "https://fred.stlouisfed.org/series/DGS10"
+  },
+  "bonds.world": {
+   "value": 4.2287,
+   "as_at": "2026-12-31",
+   "freq": "monthly",
+   "ago": {
+    "value": 3.6107,
+    "date": "2025-12-31"
+   },
+   "low": {
+    "value": 0.2653,
+    "date": "2020-07-31"
+   },
+   "high": {
+    "value": 10.4578,
+    "date": "1990-04-30"
+   },
+   "pct": 62.3,
+   "since": 1990,
+   "n": 444,
+   "recent": [
+    [
+     "2025-12-31",
+     3.6107
+    ],
+    [
+     "2026-01-31",
+     3.6598
+    ],
+    [
+     "2026-02-28",
+     3.532
+    ],
+    [
+     "2026-03-31",
+     3.7781
+    ],
+    [
+     "2026-04-30",
+     3.8812
+    ],
+    [
+     "2026-05-31",
+     3.9113
+    ],
+    [
+     "2026-06-30",
+     3.8373
+    ],
+    [
+     "2026-07-31",
+     4.0053
+    ],
+    [
+     "2026-08-31",
+     4.1086
+    ],
+    [
+     "2026-09-30",
+     4.3804
+    ],
+    [
+     "2026-10-31",
+     4.24
+    ],
+    [
+     "2026-11-30",
+     4.1945
+    ],
+    [
+     "2026-12-31",
+     4.2287
+    ]
+   ],
+   "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
+   "source": "FRED, ECB, RBA",
+   "url": "https://fred.stlouisfed.org/",
+   "note": "Average of US, Euro area, UK, Japan, Canada, Australia"
   },
   "gdp.au": {
    "value": 1.9092,
