@@ -221,48 +221,64 @@ def first_working(*fetchers):
     raise RuntimeError("; ".join(errs))
 
 
-def major_central_banks_avg():
-    """Average of the policy (or closest overnight) rates of five major central banks.
+def to_monthly(series):
+    """Keep the last reading in each month (so the final point is the latest reading)."""
+    last = {}
+    for d, v in sorted(series):
+        last[(d.year, d.month)] = (d, v)
+    return [last[k] for k in sorted(last)]
 
-    Each bank has a list of candidate FRED series, tried in order. A series is
-    skipped if its latest reading is more than MAX_AGE_DAYS old, so a stale feed
-    can never drag the average back to an out-of-date month.
+
+def ecb_euro_10y():
+    """Euro area AAA government 10-year yield (daily), from the ECB data portal."""
+    url = ("https://data-api.ecb.europa.eu/service/data/YC/"
+           "B.U2.EUR.4F.G_N_A.SV_C_YM.SR_10Y?format=csvdata&startPeriod=1999-01-01")
+    text = http_get(url, timeout=60).decode("utf-8-sig", errors="replace")
+    rows = list(csv.reader(io.StringIO(text)))
+    hdr = rows[0]
+    ti, vi = hdr.index("TIME_PERIOD"), hdr.index("OBS_VALUE")
+    out = []
+    for r in rows[1:]:
+        d, v = parse_date(r[ti]), to_float(r[vi])
+        if d and v is not None:
+            out.append((d, v))
+    if not out:
+        raise RuntimeError("ECB euro 10y: no data")
+    return sorted(out)
+
+
+def basket_average(comps, min_n=3, max_age=120):
+    """Simple average of several monthly series.
+
+    comps maps a name to a list of (series_label, fetch_function) candidates,
+    tried in order. A candidate is skipped if it fails or its latest reading is
+    more than max_age days old, so a stale feed can never drag the average back
+    to an out-of-date month. Returns (series, note).
     """
-    MAX_AGE_DAYS = 120
-    comps = {
-        "Fed": ["FEDFUNDS"],
-        "ECB": ["ECBDFR"],
-        "BoE": ["IUDSOIA", "IRSTCI01GBM156N", "BOERUKM", "IRSTCB01GBM156N"],
-        "BoJ": ["IRSTCI01JPM156N", "IRSTCB01JPM156N"],
-        "BoC": ["IRSTCI01CAM156N", "IRSTCB01CAM156N"],
-    }
     monthly, used, missed = {}, [], []
-    for name, ids in comps.items():
+    for name, cands in comps.items():
         got = None
-        for sid in ids:
+        for label, fn in cands:
             try:
-                ser = fred(sid)
+                ser = to_monthly(fn())
             except Exception as e:  # noqa: BLE001
-                print(f"        {name}: {sid} failed ({e})")
+                print(f"        {name}: {label} failed ({e})")
                 continue
             age = (TODAY - ser[-1][0]).days
-            if age > MAX_AGE_DAYS:
-                print(f"        {name}: {sid} is out of date (last reading {ser[-1][0]}), skipped")
+            if age > max_age:
+                print(f"        {name}: {label} is out of date (last reading {ser[-1][0]}), skipped")
                 continue
-            got = (sid, ser)
+            got = (label, ser)
             break
         if not got:
             missed.append(name)
             continue
-        sid, ser = got
-        print(f"        {name}: using {sid}, latest {ser[-1][1]:.2f} on {ser[-1][0]}")
-        m = {}
-        for d, v in ser:  # last reading in each month wins
-            m[(d.year, d.month)] = v
-        monthly[name] = m
+        label, ser = got
+        print(f"        {name}: using {label}, latest {ser[-1][1]:.2f} on {ser[-1][0]}")
+        monthly[name] = {(d.year, d.month): v for d, v in ser}
         used.append(name)
-    if len(used) < 3:
-        raise RuntimeError("fewer than 3 up-to-date central bank series available")
+    if len(used) < min_n:
+        raise RuntimeError(f"fewer than {min_n} up-to-date series available")
     months = sorted({k for m in monthly.values() for k in m})
     state, out = {}, []
     for ym in months:
@@ -275,6 +291,56 @@ def major_central_banks_avg():
             out.append((month_end(*ym), sum(state[n][1] for n in used) / len(used)))
     note = f"Average of {', '.join(used)}" + (f" (unavailable: {', '.join(missed)})" if missed else "")
     return out, note
+
+
+def major_central_banks_avg():
+    """Average of the policy (or closest overnight) rates of five major central banks."""
+    F = lambda sid: (sid, lambda: fred(sid))  # noqa: E731
+    return basket_average({
+        "Fed": [F("FEDFUNDS")],
+        "ECB": [F("ECBDFR")],
+        "BoE": [F("IUDSOIA"), F("IRSTCI01GBM156N"), F("BOERUKM"), F("IRSTCB01GBM156N")],
+        "BoJ": [F("IRSTCI01JPM156N"), F("IRSTCB01JPM156N")],
+        "BoC": [F("IRSTCI01CAM156N"), F("IRSTCB01CAM156N")],
+    })
+
+
+def au_10y_yield():
+    """Australian 10-year government bond yield: RBA Table F2 (current), with the
+    OECD series on FRED for the years before the RBA table starts."""
+    recent = None
+    for table, sid in (("f2", "FCMYGBAG10D"), ("f2.1", "FCMYGBAG10")):
+        try:
+            recent = to_monthly(rba(table, sid))
+            break
+        except Exception as e:  # noqa: BLE001
+            print(f"        AU 10y: RBA {table}/{sid} failed ({e})")
+    if recent is None:
+        raise RuntimeError("RBA 10-year yield unavailable")
+    try:
+        old = [(d, v) for d, v in to_monthly(fred("IRLTLT01AUM156N")) if d < recent[0][0]]
+        note = None
+    except Exception as e:  # noqa: BLE001
+        print(f"        AU 10y: older history unavailable ({e})")
+        old, note = [], f"History starts {recent[0][0].year} (older data unavailable)"
+    return old + recent, note
+
+
+def us_10y_yield():
+    return to_monthly(first_working(lambda: fred("DGS10"), lambda: fred("GS10")))
+
+
+def global_10y_yield():
+    """Unweighted average of 10-year government bond yields in six developed markets."""
+    F = lambda sid: (sid, lambda: fred(sid))  # noqa: E731
+    return basket_average({
+        "US": [("DGS10", lambda: fred("DGS10")), F("GS10")],
+        "Euro area": [("ECB AAA 10y", ecb_euro_10y), F("IRLTLT01DEM156N")],
+        "UK": [F("IRLTLT01GBM156N")],
+        "Japan": [F("IRLTLT01JPM156N")],
+        "Canada": [F("IRLTLT01CAM156N")],
+        "Australia": [("RBA/OECD", lambda: au_10y_yield()[0])],
+    })
 
 # ----------------------------------------------------------------------------
 # Indicator / region configuration
@@ -289,6 +355,7 @@ REGIONS = [
 INDICATORS = [
     {"id": "inflation", "name": "Inflation", "sub": "Annual change in consumer prices", "unit": "%", "dp": 1, "kind": "rate"},
     {"id": "cash", "name": "Cash rate", "sub": "Central bank policy interest rate", "unit": "%", "dp": 2, "kind": "rate"},
+    {"id": "bonds", "name": "10-year government bond yield", "sub": "What governments pay to borrow for 10 years", "unit": "%", "dp": 2, "kind": "rate"},
     {"id": "gdp", "name": "GDP growth", "sub": "Real GDP compared with a year earlier", "unit": "%", "dp": 1, "kind": "rate"},
     {"id": "unemployment", "name": "Unemployment", "sub": "Share of the labour force without work", "unit": "%", "dp": 1, "kind": "rate"},
     {"id": "shares", "name": "Share market", "sub": "Headline index, price only (dividends excluded)", "unit": "pts", "dp": 0, "kind": "level"},
@@ -307,6 +374,10 @@ def sources():
         fetch=rba_cash_rate_target, freq="daily", since=MACRO_SINCE,
         label="RBA cash rate target (current target, and month-end history)",
         src="RBA Table A2", url="https://www.rba.gov.au/statistics/cash-rate/")
+    S[("bonds", "au")] = dict(
+        fetch=au_10y_yield, freq="daily", since=MACRO_SINCE,
+        label="Australian Government 10-year bond yield (RBA; OECD data before 2013)",
+        src="RBA Table F2", url="https://www.rba.gov.au/statistics/tables/#interest-rates")
     S[("gdp", "au")] = dict(
         fetch=lambda: yoy(rba("h1", "GGDPCVGDP"), 4), freq="quarterly", since=MACRO_SINCE,
         label="GDP, chain volume, year-ended % change (calculated)",
@@ -327,6 +398,10 @@ def sources():
         fetch=lambda: fred("FEDFUNDS"), freq="monthly", since=MACRO_SINCE,
         label="Federal funds effective rate (monthly average)", src="FRED / Federal Reserve",
         url="https://fred.stlouisfed.org/series/FEDFUNDS")
+    S[("bonds", "us")] = dict(
+        fetch=us_10y_yield, freq="daily", since=MACRO_SINCE,
+        label="US Treasury 10-year constant maturity yield", src="FRED / Federal Reserve",
+        url="https://fred.stlouisfed.org/series/DGS10")
     S[("gdp", "us")] = dict(
         fetch=lambda: yoy(quarter_end(fred("GDPC1")), 4), freq="quarterly", since=MACRO_SINCE,
         label="Real GDP, year-ended % change (calculated)", src="FRED / US BEA",
@@ -347,6 +422,10 @@ def sources():
         fetch=major_central_banks_avg, freq="monthly", since=2000,
         label="Average policy or overnight rate of five major central banks",
         src="FRED (Fed, ECB, BoE, BoJ, BoC)", url="https://fred.stlouisfed.org/")
+    S[("bonds", "world")] = dict(
+        fetch=global_10y_yield, freq="monthly", since=MACRO_SINCE,
+        label="Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
+        src="FRED, ECB, RBA", url="https://fred.stlouisfed.org/")
     S[("gdp", "world")] = dict(
         fetch=lambda: worldbank("WLD", "NY.GDP.MKTP.KD.ZG"), freq="annual", since=MACRO_SINCE,
         label="World real GDP growth, annual %", src="World Bank",
@@ -415,7 +494,7 @@ def sample_series(ind, region, freq, since):
     start = dt.date(max(since, 1990), 1, 31)
     step = {"quarterly": 3, "monthly": 1, "annual": 12, "daily": 1}[freq]
     out, d = [], start
-    base = {"inflation": 3.0, "cash": 4.0, "gdp": 2.5, "unemployment": 6.0, "shares": 1000.0}[ind]
+    base = {"inflation": 3.0, "cash": 4.0, "gdp": 2.5, "unemployment": 6.0, "bonds": 4.5, "shares": 1000.0}[ind]
     v = base
     while d <= TODAY:
         if ind == "shares":
