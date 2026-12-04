@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-04T05:50:08+00:00",
+ "generated_at": "2026-12-04T05:56:58+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -232,24 +232,24 @@ window.MARKET_DATA = {
    "url": "https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W"
   },
   "cash.au": {
-   "value": 4.83,
-   "as_at": "2026-11-30",
-   "freq": "monthly",
+   "value": 4.85,
+   "as_at": "2026-12-04",
+   "freq": "daily",
    "ago": {
     "value": 3.6,
     "date": "2025-11-30"
    },
    "low": {
     "value": 0.1,
-    "date": "2020-12-31"
+    "date": "2020-11-30"
    },
    "high": {
     "value": 14.0,
     "date": "1990-08-31"
    },
-   "pct": 60.7,
+   "pct": 60.9,
    "since": 1990,
-   "n": 436,
+   "n": 437,
    "recent": [
     [
      "2025-11-30",
@@ -265,11 +265,11 @@ window.MARKET_DATA = {
     ],
     [
      "2026-02-28",
-     3.83
+     3.85
     ],
     [
      "2026-03-31",
-     3.96
+     4.1
     ],
     [
      "2026-04-30",
@@ -277,7 +277,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-05-31",
-     4.31
+     4.35
     ],
     [
      "2026-06-30",
@@ -293,7 +293,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-09-30",
-     4.36
+     4.6
     ],
     [
      "2026-10-31",
@@ -301,11 +301,15 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     4.83
+     4.85
+    ],
+    [
+     "2026-12-04",
+     4.85
     ]
    ],
-   "label": "RBA cash rate target",
-   "source": "RBA Table F1",
+   "label": "RBA cash rate target (current target, and month-end history)",
+   "source": "RBA Table A2",
    "url": "https://www.rba.gov.au/statistics/cash-rate/"
   },
   "cash.us": {
