@@ -20,6 +20,8 @@ jobs:
       - name: Fetch data
         id: fetch
         continue-on-error: true
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: python -u fetch_data.py
       - name: Save updated data
         run: |
