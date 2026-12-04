@@ -40,7 +40,7 @@ MACRO_SINCE = 1990
 # Low-level helpers
 # ----------------------------------------------------------------------------
 
-def http_get(url, tries=3, timeout=40):
+def http_get(url, tries=2, timeout=15):
     last = None
     for i in range(tries):
         try:
