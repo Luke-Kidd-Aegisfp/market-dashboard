@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economic and market snapshot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#16222e; --muted:#5b6b7a; --line:#d5dce3;
+  --track:#dfe7ec; --band:#c7d6de; --now:#0e7c86; --ago:#7a8b99; --warn:#9a5b00; --warn-bg:#fdf1dc;
+  --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10171e; --surface:#18222c; --ink:#e8eef3; --muted:#93a4b3; --line:#2b3a47;
+        --track:#243341; --band:#35505f; --now:#3cc3ce; --ago:#8fa3b3; --warn:#f0b866; --warn-bg:#3a2d14;}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:22px}
+h1{font:500 30px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+.updated{color:var(--muted);font-size:13.5px}
+.banner{border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:14px;background:var(--warn-bg);color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:13px;margin:0 0 26px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dot.now{background:var(--now)} .dot.ago{border:2px solid var(--ago);background:var(--surface)}
+section.ind{margin:0 0 34px}
+.ind-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 10px}
+.ind-head h2{font:600 17px/1.3 var(--sans);margin:0}
+.ind-head p{margin:0;color:var(--muted);font-size:13.5px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.region{font-weight:600;font-size:14px}
+.asat{color:var(--muted);font-size:12.5px;text-align:right}
+.value{font:400 44px/1 var(--serif);letter-spacing:-.015em;font-variant-numeric:lining-nums}
+.value small{font-size:.5em;margin-left:2px;color:var(--muted)}
+.chg{font-size:14px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.arrow{font-weight:600}
+.chg .prior{color:var(--muted)}
+.range{margin-top:2px}
+.rail{position:relative;height:30px}
+.rail .track{position:absolute;left:0;right:0;top:12px;height:6px;border-radius:3px;background:var(--track)}
+.rail .band{position:absolute;top:12px;height:6px;background:var(--band)}
+.rail .link{position:absolute;top:14.5px;height:1.5px;background:var(--ago);opacity:.7}
+.rail .pt{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%}
+.rail .pt.now{background:var(--now);box-shadow:0 0 0 3px var(--surface)}
+.rail .pt.ago{border:2px solid var(--ago);background:var(--surface);top:8px}
+.ends{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;line-height:1.35}
+.ends div:last-child{text-align:right}
+.ends b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+.ctx{font-size:13.5px;margin:2px 0 0}
+svg.spark{display:block;width:100%;height:40px;overflow:visible}
+.sparklabel{color:var(--muted);font-size:12px;margin-top:-4px}
+.stale{font-size:12.5px;color:var(--warn)}
+.err{color:var(--warn);font-size:13.5px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px}
+footer h3{font-size:14px;color:var(--ink);margin:0 0 8px}
+footer ul{margin:0 0 14px;padding-left:18px}
+footer a{color:inherit}
+@media (max-width:900px){.row{grid-template-columns:1fr}.value{font-size:40px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Economic and market snapshot</h1>
+    <div class="updated" id="updated"></div>
+  </header>
+  <div id="banners"></div>
+  <p class="legend">
+    <span><i class="dot now"></i>Latest reading</span>
+    <span><i class="dot ago"></i>A year earlier</span>
+    <span>The bar runs from the lowest to the highest reading on record in the period shown</span>
+  </p>
+  <main id="main"></main>
+  <footer id="foot"></footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.MARKET_DATA;
+const $ = (id)=>document.getElementById(id);
+if(!D){ $("main").innerHTML = '<p class="err">No data file found. Run fetch_data.py to create docs/data.js.</p>'; return; }
+
+const fmtNum = (v,dp)=> v.toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp});
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function fmtDate(iso,freq){
+  const [y,m,d] = iso.split("-").map(Number);
+  if(freq==="annual") return String(y);
+  if(freq==="quarterly") return MON[m-1]+" quarter "+y;
+  if(freq==="daily") return d+" "+MON[m-1]+" "+y;
+  return MON[m-1]+" "+y;
+}
+const monYear = (iso)=>{const [y,m]=iso.split("-").map(Number);return MON[m-1]+" "+y};
+const yearOf = (iso)=>iso.slice(0,4);
+const esc = (s)=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function valueText(ind,v){ return fmtNum(v,ind.dp) + (ind.unit==="%" ? "<small>%</small>" : ""); }
+function plain(ind,v){ return fmtNum(v,ind.dp) + (ind.unit==="%" ? "%" : ""); }
+
+function direction(ind,c){
+  if(!c.ago) return null;
+  const range = c.high.value - c.low.value || 1;
+  if(ind.kind==="level"){
+    const r = c.ret12;
+    const flat = Math.abs(r) < 1;
+    return {arrow: flat?"→":(r>0?"↑":"↓"),
+      text: flat ? "Little changed over 12 months" : (r>0?"Up ":"Down ")+fmtNum(Math.abs(r),1)+"% over 12 months",
+      prior: ""};
+  }
+  const delta = c.value - c.ago.value;
+  const flat = Math.abs(delta) < range*0.03;
+  const arrow = flat?"→":(delta>0?"↑":"↓");
+  const txt = flat ? "Little changed from a year earlier"
+    : (delta>0?"Up ":"Down ")+fmtNum(Math.abs(delta),ind.dp===2?2:1)+" percentage points from a year earlier";
+  return {arrow, text:txt, prior:"("+plain(ind,c.ago.value)+")"};
+}
+
+function contextLine(ind,c){
+  if(ind.kind==="level"){
+    if(c.from_high > -0.1) return "At a record high.";
+    return fmtNum(Math.abs(c.from_high),1)+"% below its record high ("+monYear(c.high.date)+").";
+  }
+  const p = Math.round(c.pct);
+  if(p>=50) return "Higher than "+p+"% of readings since "+c.since+".";
+  return "Lower than "+(100-p)+"% of readings since "+c.since+".";
+}
+
+function railHTML(c){
+  const lo=c.low.value, hi=c.high.value, span=(hi-lo)||1;
+  const pos = (v)=>Math.max(0,Math.min(100,(v-lo)/span*100));
+  const now = pos(c.value);
+  let h = '<div class="rail"><div class="track"></div>';
+  if(c.ago){
+    const a = pos(c.ago.value);
+    h += '<div class="link" style="left:'+Math.min(a,now)+'%;width:'+Math.abs(now-a)+'%"></div>';
+    h += '<div class="pt ago" style="left:'+a+'%" title="A year earlier"></div>';
+  }
+  h += '<div class="pt now" style="left:'+now+'%" title="Latest"></div></div>';
+  return h;
+}
+
+function sparkHTML(ind,c){
+  const pts = c.recent; if(!pts || pts.length<2) return "";
+  const W=300,H=40,pad=4;
+  const vs = pts.map(p=>p[1]); let mn=Math.min(...vs), mx=Math.max(...vs); if(mx===mn){mx+=1;mn-=1}
+  const x=(i)=>pad+i*(W-2*pad)/(pts.length-1);
+  const y=(v)=>H-pad-(v-mn)/(mx-mn)*(H-2*pad);
+  const d = pts.map((p,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(p[1]).toFixed(1)).join(" ");
+  const last = pts.length-1;
+  const lab = c.freq==="annual" ? "Last "+pts.length+" years" : "Last 12 months";
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+lab+'">'
+    + '<path d="'+d+'" fill="none" stroke="var(--ago)" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>'
+    + '<circle cx="'+x(last)+'" cy="'+y(pts[last][1])+'" r="3.2" fill="var(--now)"/></svg>'
+    + '<div class="sparklabel">'+lab+'</div>';
+}
+
+function cellHTML(ind,reg,c){
+  let h = '<article class="cell"><div class="top"><span class="region">'+esc(reg.name)+'</span>';
+  if(!c || c.error){
+    h += '</div><p class="err">Could not load this series. '+(c&&c.error?esc(c.error):"")+'</p></article>';
+    return h;
+  }
+  h += '<span class="asat">'+esc(fmtDate(c.as_at,c.freq))+'</span></div>';
+  h += '<div class="value">'+valueText(ind,c.value)+'</div>';
+  const dir = direction(ind,c);
+  if(dir) h += '<div class="chg"><span class="arrow">'+dir.arrow+'</span><span>'+esc(dir.text)+'</span><span class="prior">'+esc(dir.prior)+'</span></div>';
+  h += '<div class="range">'+railHTML(c)+'<div class="ends"><div><b>'+esc(plain(ind,c.low.value))+'</b>Low, '+esc(yearOf(c.low.date))+'</div>'
+     + '<div><b>'+esc(plain(ind,c.high.value))+'</b>High, '+esc(yearOf(c.high.date))+'</div></div></div>';
+  h += '<p class="ctx">'+esc(contextLine(ind,c))+'</p>';
+  h += sparkHTML(ind,c);
+  if(c.stale) h += '<div class="stale">Showing the last good reading. This source could not be refreshed.</div>';
+  return h + '</article>';
+}
+
+// Header
+const gen = new Date(D.generated_at);
+$("updated").textContent = "Data refreshed " + gen.toLocaleString("en-AU",{timeZone:"Australia/Brisbane",day:"numeric",month:"short",year:"numeric",hour:"numeric",minute:"2-digit"}) + " AEST";
+
+// Banners
+let b = "";
+if(D.sample) b += '<div class="banner"><b>Sample data.</b> These figures are synthetic and only show the layout. Run the update to load real data.</div>';
+if(D.failures && D.failures.length) b += '<div class="banner">'+D.failures.length+' of '+Object.keys(D.cells).length+' series could not be refreshed on the last run. Affected panels show their last good reading or an error.</div>';
+$("banners").innerHTML = b;
+
+// Body
+let html = "";
+D.indicators.forEach(ind=>{
+  html += '<section class="ind"><div class="ind-head"><h2>'+esc(ind.name)+'</h2><p>'+esc(ind.sub)+'</p></div><div class="row">';
+  D.regions.forEach(reg=>{ html += cellHTML(ind,reg,D.cells[ind.id+"."+reg.id]); });
+  html += '</div></section>';
+});
+$("main").innerHTML = html;
+
+// Footer: sources and caveats
+let f = '<h3>Sources and definitions</h3><ul>';
+D.indicators.forEach(ind=>{
+  D.regions.forEach(reg=>{
+    const c = D.cells[ind.id+"."+reg.id]; if(!c) return;
+    f += '<li>'+esc(ind.name)+', '+esc(reg.name)+': '+esc(c.label||"")+'. Source: <a href="'+esc(c.url||"#")+'" target="_blank" rel="noopener">'+esc(c.source||"")+'</a>'
+       + (c.note?' ('+esc(c.note)+')':'')+'</li>';
+  });
+});
+f += '</ul><p>Historic ranges for inflation, cash rate, GDP and unemployment run from 1990 (2000 for the global cash rate), or the earliest year available. Share market ranges use each index’s full history. Global inflation, GDP and unemployment are annual and published with a lag, so they update less often than the others. Share prices come from an unofficial feed and exclude dividends. This page is a reference tool and is not personal advice.</p>';
+$("foot").innerHTML = f;
+})();
+</script>
+</body>
+</html>
