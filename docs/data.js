@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-04T20:39:43+00:00",
+ "generated_at": "2026-12-05T20:39:11+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -241,7 +241,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-04",
+   "as_at": "2026-12-05",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -312,7 +312,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-04",
+     "2026-12-05",
      4.85
     ]
    ],
@@ -557,8 +557,8 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 5.07,
-   "as_at": "2026-12-02",
+   "value": 5.08,
+   "as_at": "2026-12-03",
    "freq": "daily",
    "ago": {
     "value": 4.02,
@@ -572,7 +572,7 @@ window.MARKET_DATA = {
     "value": 9.04,
     "date": "1990-04-30"
    },
-   "pct": 68.8,
+   "pct": 69.4,
    "since": 1990,
    "n": 444,
    "recent": [
@@ -629,8 +629,8 @@ window.MARKET_DATA = {
      4.93
     ],
     [
-     "2026-12-02",
-     5.07
+     "2026-12-03",
+     5.08
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -638,7 +638,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.2108,
+   "value": 4.2125,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -707,7 +707,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.2108
+     4.2125
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -1089,7 +1089,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 99.6,
+   "pct": 99.4,
    "since": 1992,
    "n": 410,
    "recent": [
@@ -1143,7 +1143,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     9121.5996
+     9161.9004
     ],
     [
      "2026-12-04",
@@ -1157,7 +1157,7 @@ window.MARKET_DATA = {
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7292.23,
+   "value": 7297.07,
    "as_at": "2026-12-04",
    "freq": "daily",
    "ago": {
@@ -1172,7 +1172,7 @@ window.MARKET_DATA = {
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 97.4,
+   "pct": 97.9,
    "since": 1984,
    "n": 170,
    "recent": [
@@ -1194,21 +1194,21 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     7405.98
+     7297.0698
     ],
     [
      "2026-12-04",
-     7292.23
+     7297.07
     ]
    ],
-   "ret12": 6.01,
-   "from_high": -5.12,
+   "ret12": 6.08,
+   "from_high": -5.06,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 151.27,
+   "value": 151.38,
    "as_at": "2026-12-04",
    "freq": "daily",
    "ago": {
@@ -1277,15 +1277,15 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     153.35
+     151.38
     ],
     [
      "2026-12-04",
-     151.27
+     151.38
     ]
    ],
-   "ret12": 6.91,
-   "from_high": -5.86,
+   "ret12": 6.99,
+   "from_high": -5.79,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
