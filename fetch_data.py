@@ -445,7 +445,11 @@ def sources():
 # ----------------------------------------------------------------------------
 
 def build_cell(series, since, kind, freq):
-    s = sorted((d, v) for d, v in series if d.year >= since and v is not None)
+    pts = sorted((d, v) for d, v in series if v is not None)
+    if not pts:
+        raise RuntimeError("no data")
+    cutoff = pts[-1][0] - dt.timedelta(days=int(365.25 * 10))
+    s = [p for p in pts if p[0] > cutoff]  # last 10 years only
     if len(s) < 8:
         raise RuntimeError("not enough history")
     ld, lv = s[-1]
