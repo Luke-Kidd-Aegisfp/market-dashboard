@@ -3,7 +3,7 @@
 Market dashboard data builder.
 
 Pulls economic and market data from official / public sources, works out the
-context for each reading (12-month change, historic low/high, percentile),
+context for each reading (12-month change, 10-year low/high, percentile),
 and writes docs/data.js + docs/data.json for the dashboard page to display.
 
 Usage:
@@ -33,9 +33,9 @@ DOCS = ROOT / "docs"
 UA = "Mozilla/5.0 (compatible; MarketDashboard/1.0)"
 TODAY = dt.date.today()
 
-# How far back "historic" runs for the macro series (inflation-targeting era).
-# Share indices always use their full available history.
-MACRO_SINCE = 1990
+# Historic highs, lows and percentiles use only this many years of readings,
+# counted back from each series' latest reading. Applies to every series.
+HISTORY_YEARS = 10
 
 # ----------------------------------------------------------------------------
 # Low-level helpers
@@ -83,12 +83,32 @@ def quarter_end(series):
     return [(month_end(d.year, d.month + 2), v) for d, v in series]
 
 
-def yoy(series, lag):
+def yoy(series, lag=None):
+    """Year-on-year % change, matched by calendar month.
+
+    Matching by month (not by list position) means a missing month, such as the
+    US CPI for October 2025 which was never published, cannot shift every later
+    comparison by a month. If the same month a year earlier is missing, the
+    average of the months either side is used. (lag is kept only so existing
+    calls still work.)
+    """
+    by = {(d.year, d.month): v for d, v in series}
+
+    def prior(y, m):
+        v = by.get((y - 1, m))
+        if v is not None:
+            return v
+        before = by.get((y - 1, m - 1) if m > 1 else (y - 2, 12))
+        after = by.get((y - 1, m + 1) if m < 12 else (y, 1))
+        if before is not None and after is not None:
+            return (before + after) / 2
+        return None
+
     out = []
-    for i in range(lag, len(series)):
-        prev = series[i - lag][1]
-        if prev:
-            out.append((series[i][0], (series[i][1] / prev - 1) * 100))
+    for d, v in sorted(series):
+        p = prior(d.year, d.month)
+        if p:
+            out.append((d, (v / p - 1) * 100))
     return out
 
 # ----------------------------------------------------------------------------
@@ -353,12 +373,12 @@ REGIONS = [
 ]
 
 INDICATORS = [
-    {"id": "inflation", "name": "Inflation", "sub": "Annual change in consumer prices", "unit": "%", "dp": 1, "kind": "rate"},
-    {"id": "cash", "name": "Cash rate", "sub": "Central bank policy interest rate", "unit": "%", "dp": 2, "kind": "rate"},
+    {"id": "shares", "name": "Share market", "sub": "Headline index, price only (dividends excluded)", "unit": "pts", "dp": 0, "kind": "level"},
     {"id": "bonds", "name": "10-year government bond yield", "sub": "What governments pay to borrow for 10 years", "unit": "%", "dp": 2, "kind": "rate"},
+    {"id": "cash", "name": "Cash rate", "sub": "Central bank policy interest rate", "unit": "%", "dp": 2, "kind": "rate"},
+    {"id": "inflation", "name": "Inflation", "sub": "Annual change in consumer prices", "unit": "%", "dp": 1, "kind": "rate"},
     {"id": "gdp", "name": "GDP growth", "sub": "Real GDP compared with a year earlier", "unit": "%", "dp": 1, "kind": "rate"},
     {"id": "unemployment", "name": "Unemployment", "sub": "Share of the labour force without work", "unit": "%", "dp": 1, "kind": "rate"},
-    {"id": "shares", "name": "Share market", "sub": "Headline index, price only (dividends excluded)", "unit": "pts", "dp": 0, "kind": "level"},
 ]
 
 
@@ -367,75 +387,75 @@ def sources():
     S = {}
     # --- Australia ---------------------------------------------------------
     S[("inflation", "au")] = dict(
-        fetch=lambda: yoy(rba("g1", "GCPIAG"), 4), freq="quarterly", since=MACRO_SINCE,
+        fetch=lambda: yoy(rba("g1", "GCPIAG"), 4), freq="quarterly",
         label="CPI, year-ended % change (calculated from the RBA's CPI index)",
         src="RBA Table G1 (ABS data)", url="https://www.rba.gov.au/statistics/tables/#prices-inflation")
     S[("cash", "au")] = dict(
-        fetch=rba_cash_rate_target, freq="daily", since=MACRO_SINCE,
+        fetch=rba_cash_rate_target, freq="daily",
         label="RBA cash rate target (current target, and month-end history)",
         src="RBA Table A2", url="https://www.rba.gov.au/statistics/cash-rate/")
     S[("bonds", "au")] = dict(
-        fetch=au_10y_yield, freq="daily", since=MACRO_SINCE,
+        fetch=au_10y_yield, freq="daily",
         label="Australian Government 10-year bond yield (RBA; OECD data before 2013)",
         src="RBA Table F2", url="https://www.rba.gov.au/statistics/tables/#interest-rates")
     S[("gdp", "au")] = dict(
-        fetch=lambda: yoy(rba("h1", "GGDPCVGDP"), 4), freq="quarterly", since=MACRO_SINCE,
+        fetch=lambda: yoy(rba("h1", "GGDPCVGDP"), 4), freq="quarterly",
         label="GDP, chain volume, year-ended % change (calculated)",
         src="RBA Table H1 (ABS data)", url="https://www.rba.gov.au/statistics/tables/#output-and-income")
     S[("unemployment", "au")] = dict(
-        fetch=lambda: rba("h5", "GLFSURSA"), freq="monthly", since=MACRO_SINCE,
+        fetch=lambda: rba("h5", "GLFSURSA"), freq="monthly",
         label="Unemployment rate, seasonally adjusted", src="RBA Table H5 (ABS data)",
         url="https://www.rba.gov.au/statistics/tables/#labour-market")
     S[("shares", "au")] = dict(
-        fetch=lambda: yahoo("^AXJO"), freq="daily", since=1900,
+        fetch=lambda: yahoo("^AXJO"), freq="daily",
         label="S&P/ASX 200", src="Yahoo Finance (unofficial feed)", url="https://finance.yahoo.com/quote/%5EAXJO/")
     # --- United States -----------------------------------------------------
     S[("inflation", "us")] = dict(
-        fetch=lambda: yoy(fred("CPIAUCNS"), 12), freq="monthly", since=MACRO_SINCE,
+        fetch=lambda: yoy(fred("CPIAUCNS"), 12), freq="monthly",
         label="CPI-U, all items, year-ended % change (calculated)", src="FRED / US BLS",
         url="https://fred.stlouisfed.org/series/CPIAUCNS")
     S[("cash", "us")] = dict(
-        fetch=lambda: fred("FEDFUNDS"), freq="monthly", since=MACRO_SINCE,
+        fetch=lambda: fred("FEDFUNDS"), freq="monthly",
         label="Federal funds effective rate (monthly average)", src="FRED / Federal Reserve",
         url="https://fred.stlouisfed.org/series/FEDFUNDS")
     S[("bonds", "us")] = dict(
-        fetch=us_10y_yield, freq="daily", since=MACRO_SINCE,
+        fetch=us_10y_yield, freq="daily",
         label="US Treasury 10-year constant maturity yield", src="FRED / Federal Reserve",
         url="https://fred.stlouisfed.org/series/DGS10")
     S[("gdp", "us")] = dict(
-        fetch=lambda: yoy(quarter_end(fred("GDPC1")), 4), freq="quarterly", since=MACRO_SINCE,
+        fetch=lambda: yoy(quarter_end(fred("GDPC1")), 4), freq="quarterly",
         label="Real GDP, year-ended % change (calculated)", src="FRED / US BEA",
         url="https://fred.stlouisfed.org/series/GDPC1")
     S[("unemployment", "us")] = dict(
-        fetch=lambda: fred("UNRATE"), freq="monthly", since=MACRO_SINCE,
+        fetch=lambda: fred("UNRATE"), freq="monthly",
         label="Unemployment rate, seasonally adjusted", src="FRED / US BLS",
         url="https://fred.stlouisfed.org/series/UNRATE")
     S[("shares", "us")] = dict(
-        fetch=lambda: yahoo("^GSPC"), freq="daily", since=1900,
+        fetch=lambda: yahoo("^GSPC"), freq="daily",
         label="S&P 500", src="Yahoo Finance (unofficial feed)", url="https://finance.yahoo.com/quote/%5EGSPC/")
     # --- Global ------------------------------------------------------------
     S[("inflation", "world")] = dict(
-        fetch=lambda: worldbank("WLD", "FP.CPI.TOTL.ZG"), freq="annual", since=MACRO_SINCE,
+        fetch=lambda: worldbank("WLD", "FP.CPI.TOTL.ZG"), freq="annual",
         label="World consumer price inflation, annual %", src="World Bank",
         url="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=1W")
     S[("cash", "world")] = dict(
-        fetch=major_central_banks_avg, freq="monthly", since=2000,
+        fetch=major_central_banks_avg, freq="monthly",
         label="Average policy or overnight rate of five major central banks",
         src="FRED (Fed, ECB, BoE, BoJ, BoC)", url="https://fred.stlouisfed.org/")
     S[("bonds", "world")] = dict(
-        fetch=global_10y_yield, freq="monthly", since=MACRO_SINCE,
+        fetch=global_10y_yield, freq="monthly",
         label="Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
         src="FRED, ECB, RBA", url="https://fred.stlouisfed.org/")
     S[("gdp", "world")] = dict(
-        fetch=lambda: worldbank("WLD", "NY.GDP.MKTP.KD.ZG"), freq="annual", since=MACRO_SINCE,
+        fetch=lambda: worldbank("WLD", "NY.GDP.MKTP.KD.ZG"), freq="annual",
         label="World real GDP growth, annual %", src="World Bank",
         url="https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W")
     S[("unemployment", "world")] = dict(
-        fetch=lambda: worldbank("WLD", "SL.UEM.TOTL.ZS"), freq="annual", since=MACRO_SINCE,
+        fetch=lambda: worldbank("WLD", "SL.UEM.TOTL.ZS"), freq="annual",
         label="World unemployment rate (ILO modelled estimate)", src="World Bank",
         url="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W")
     S[("shares", "world")] = dict(
-        fetch=lambda: yahoo("ACWI"), freq="daily", since=1900,
+        fetch=lambda: yahoo("ACWI"), freq="daily",
         label="MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
         src="Yahoo Finance (unofficial feed)", url="https://finance.yahoo.com/quote/ACWI/")
     return S
@@ -444,19 +464,22 @@ def sources():
 # Context calculations
 # ----------------------------------------------------------------------------
 
-def build_cell(series, since, kind, freq):
+def build_cell(series, kind, freq):
     pts = sorted((d, v) for d, v in series if v is not None)
     if not pts:
         raise RuntimeError("no data")
-    cutoff = pts[-1][0] - dt.timedelta(days=int(365.25 * 10))
-    s = [p for p in pts if p[0] > cutoff]  # last 10 years only
+    # Keep only the last HISTORY_YEARS years: this drives the low, high and percentile
+    cutoff = pts[-1][0] - dt.timedelta(days=int(365.25 * HISTORY_YEARS))
+    s = [p for p in pts if p[0] > cutoff]
     if len(s) < 8:
         raise RuntimeError("not enough history")
     ld, lv = s[-1]
     tail = s[-9:]
     gaps = sorted((tail[i][0] - tail[i - 1][0]).days for i in range(1, len(tail)))
     spacing = gaps[len(gaps) // 2]
-    tol = max(20, int(spacing * 0.6))
+    # How close a reading must be to "a year ago" to count. Generous enough to
+    # cope with one missing month (e.g. US CPI for October 2025).
+    tol = max(20, int(spacing * 1.6))
     target = ld - dt.timedelta(days=365)
     ago = min(s, key=lambda x: abs((x[0] - target).days))
     if abs((ago[0] - target).days) > tol:
@@ -493,9 +516,9 @@ def build_cell(series, since, kind, freq):
 # Sample (synthetic) series so the layout can be previewed
 # ----------------------------------------------------------------------------
 
-def sample_series(ind, region, freq, since):
+def sample_series(ind, region, freq):
     rnd = random.Random(f"{ind}-{region}")
-    start = dt.date(max(since, 1990), 1, 31)
+    start = dt.date(TODAY.year - HISTORY_YEARS - 1, 1, 31)
     step = {"quarterly": 3, "monthly": 1, "annual": 12, "daily": 1}[freq]
     out, d = [], start
     base = {"inflation": 3.0, "cash": 4.0, "gdp": 2.5, "unemployment": 6.0, "bonds": 4.5, "shares": 1000.0}[ind]
@@ -540,11 +563,11 @@ def main():
             d = S[(ind["id"], reg["id"])]
             try:
                 if sample:
-                    series, note = sample_series(ind["id"], reg["id"], d["freq"], d["since"]), None
+                    series, note = sample_series(ind["id"], reg["id"], d["freq"]), None
                 else:
                     res = d["fetch"]()
                     series, note = res if isinstance(res, tuple) else (res, None)
-                cell = build_cell(series, d["since"], ind["kind"], d["freq"])
+                cell = build_cell(series, ind["kind"], d["freq"])
                 cell.update(label=d["label"], source=d["src"], url=d["url"])
                 if note:
                     cell["note"] = note
