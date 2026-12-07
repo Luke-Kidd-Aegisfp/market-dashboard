@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Economic and market snapshot</title>
+<title>Aegis Financial Planning Economic Snapshot</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
+/* Aegis palette: Deep Blue #3a4458 (page), lighter blue boxes, Teal #629494 (accent) */
 :root{
-  --bg:#eef1f4; --surface:#ffffff; --ink:#16222e; --muted:#5b6b7a; --line:#d5dce3;
-  --track:#dfe7ec; --band:#c7d6de; --now:#0e7c86; --ago:#7a8b99; --warn:#9a5b00; --warn-bg:#fdf1dc;
+  color-scheme:dark;
+  --bg:#3a4458; --surface:#475167; --ink:#e8eef3; --muted:#93a4b3; --line:#5d6881;
+  --track:#3a4458; --band:#5d6881; --now:#629494; --ago:#8fa3b3; --warn:#f0b866; --warn-bg:#3a2d14;
+  --icon:#ffffff;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#10171e; --surface:#18222c; --ink:#e8eef3; --muted:#93a4b3; --line:#2b3a47;
-        --track:#243341; --band:#35505f; --now:#3cc3ce; --ago:#8fa3b3; --warn:#f0b866; --warn-bg:#3a2d14;}
 }
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 56px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px;margin-bottom:22px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.logo{height:56px;width:auto;flex:none;display:block}
 h1{font:500 30px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
 .updated{color:var(--muted);font-size:13.5px}
 .banner{border-radius:8px;padding:10px 14px;margin:0 0 18px;font-size:14px;background:var(--warn-bg);color:var(--warn)}
@@ -32,7 +33,8 @@ h1{font:500 30px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
 .dot.now{background:var(--now)} .dot.ago{border:2px solid var(--ago);background:var(--surface)}
 section.ind{margin:0 0 34px}
 .ind-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 10px}
-.ind-head h2{font:600 17px/1.3 var(--sans);margin:0}
+.ind-head h2{font:600 17px/1.3 var(--sans);margin:0;display:inline-flex;align-items:center;gap:9px}
+.ind-head h2 svg{width:20px;height:20px;flex:none;stroke:var(--icon);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ind-head p{margin:0;color:var(--muted);font-size:13.5px}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .cell{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px 14px;display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -56,7 +58,7 @@ section.ind{margin:0 0 34px}
 .ends div:last-child{text-align:right}
 .ends b{display:block;color:var(--ink);font-weight:500;font-size:13px}
 .ctx{font-size:13.5px;margin:2px 0 0}
-/* Line graph: 60px tall (was 40px), five horizontal lines with value labels */
+/* Line graph: 60px tall, five horizontal lines with value labels */
 .chart{display:flex;gap:8px;margin:8px 0 0}
 .yl{position:relative;width:46px;height:60px;flex:none}
 .yl span{position:absolute;right:0;transform:translateY(-50%);font-size:11px;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -70,13 +72,16 @@ footer{border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font
 footer h3{font-size:14px;color:var(--ink);margin:0 0 8px}
 footer ul{margin:0 0 14px;padding-left:18px}
 footer a{color:inherit}
-@media (max-width:900px){.row{grid-template-columns:1fr}.value{font-size:40px}}
+@media (max-width:900px){.row{grid-template-columns:1fr}.value{font-size:40px}h1{font-size:26px}.logo{height:48px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1>Economic and market snapshot</h1>
+    <div class="brand">
+      <img class="logo" src="aegis-logo.png" alt="Aegis" onerror="this.style.display='none'">
+      <h1>Aegis Financial Planning Economic Snapshot</h1>
+    </div>
     <div class="updated" id="updated"></div>
   </header>
   <div id="banners"></div>
@@ -99,6 +104,17 @@ if(!D){ $("main").innerHTML = '<p class="err">No data file found. Run fetch_data
 const ORDER = ["shares","bonds","cash","inflation","gdp","unemployment"];
 // Index shown beside each region's name in the share market section
 const SHARE_INDEX = {au:"S&P/ASX 200", us:"S&P 500", world:"MSCI ACWI"};
+
+// White line icons shown before each section heading (24x24 grid)
+const ICONS = {
+  shares: '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  bonds: '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+  cash: '<circle cx="12" cy="12" r="10"/><path d="M12 5.5v13"/><path d="M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2 1.3 2 3 2 3 .8 3 2-1.3 2-3 2-3-.6-3-2"/>',
+  inflation: '<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+  gdp: '<line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/>',
+  unemployment: '<rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+};
+const iconHTML = (id)=> ICONS[id] ? '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[id]+'</svg>' : '';
 
 const fmtNum = (v,dp)=> v.toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp});
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -207,7 +223,7 @@ const rank = (id)=>{ const i = ORDER.indexOf(id); return i<0 ? 99 : i; };
 const inds = D.indicators.slice().sort((a,b)=>rank(a.id)-rank(b.id));
 let html = "";
 inds.forEach(ind=>{
-  html += '<section class="ind"><div class="ind-head"><h2>'+esc(ind.name)+'</h2><p>'+esc(ind.sub)+'</p></div><div class="row">';
+  html += '<section class="ind"><div class="ind-head"><h2>'+iconHTML(ind.id)+esc(ind.name)+'</h2><p>'+esc(ind.sub)+'</p></div><div class="row">';
   D.regions.forEach(reg=>{ html += cellHTML(ind,reg,D.cells[ind.id+"."+reg.id]); });
   html += '</div></section>';
 });
