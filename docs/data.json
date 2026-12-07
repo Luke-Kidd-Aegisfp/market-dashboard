@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T22:47:50+00:00",
+ "generated_at": "2026-12-07T20:47:42+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@
  ],
  "cells": {
   "shares.au": {
-   "value": 9161.9,
-   "as_at": "2026-12-04",
+   "value": 9142.1,
+   "as_at": "2026-12-07",
    "freq": "daily",
    "ago": {
     "value": 8714.2998,
@@ -140,19 +140,19 @@
      9161.9004
     ],
     [
-     "2026-12-04",
-     9161.9
+     "2026-12-07",
+     9142.1
     ]
    ],
-   "ret12": 5.14,
-   "from_high": -0.4,
+   "ret12": 4.91,
+   "from_high": -0.61,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7297.07,
-   "as_at": "2026-12-04",
+   "value": 7216.12,
+   "as_at": "2026-12-07",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -166,7 +166,7 @@
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 91.5,
+   "pct": 89.0,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -191,19 +191,19 @@
      7297.0698
     ],
     [
-     "2026-12-04",
-     7297.07
+     "2026-12-07",
+     7216.12
     ]
    ],
-   "ret12": 6.08,
-   "from_high": -5.06,
+   "ret12": 4.9,
+   "from_high": -6.12,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 151.38,
-   "as_at": "2026-12-04",
+   "value": 149.91,
+   "as_at": "2026-12-07",
    "freq": "daily",
    "ago": {
     "value": 141.49,
@@ -274,12 +274,12 @@
      151.38
     ],
     [
-     "2026-12-04",
-     151.38
+     "2026-12-07",
+     149.91
     ]
    ],
-   "ret12": 6.99,
-   "from_high": -5.79,
+   "ret12": 5.95,
+   "from_high": -6.7,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -447,7 +447,7 @@
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.2125,
+   "value": 4.2052,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -516,7 +516,7 @@
     ],
     [
      "2026-12-31",
-     4.2125
+     4.2052
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -526,7 +526,7 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-06",
+   "as_at": "2026-12-07",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -597,7 +597,7 @@
      4.85
     ],
     [
-     "2026-12-06",
+     "2026-12-07",
      4.85
     ]
    ],
