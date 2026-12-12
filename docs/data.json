@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T20:56:43+00:00",
+ "generated_at": "2026-12-12T20:52:03+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -83,7 +83,7 @@
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 93.0,
+   "pct": 93.8,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -137,7 +137,7 @@
     ],
     [
      "2026-11-30",
-     9096.5
+     8874.7998
     ],
     [
      "2026-12-11",
@@ -151,7 +151,7 @@
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7068.58,
+   "value": 7066.17,
    "as_at": "2026-12-11",
    "freq": "daily",
    "ago": {
@@ -188,21 +188,21 @@
     ],
     [
      "2026-12-01",
-     7046.5698
+     7066.1699
     ],
     [
      "2026-12-11",
-     7068.58
+     7066.17
     ]
    ],
-   "ret12": 2.76,
-   "from_high": -8.03,
+   "ret12": 2.72,
+   "from_high": -8.07,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 146.77,
+   "value": 146.69,
    "as_at": "2026-12-11",
    "freq": "daily",
    "ago": {
@@ -217,7 +217,7 @@
     "value": 160.68,
     "date": "2026-08-01"
    },
-   "pct": 92.1,
+   "pct": 91.3,
    "since": 2017,
    "n": 121,
    "recent": [
@@ -271,15 +271,15 @@
     ],
     [
      "2026-12-01",
-     146.45
+     146.69
     ],
     [
      "2026-12-11",
-     146.77
+     146.69
     ]
    ],
-   "ret12": 3.73,
-   "from_high": -8.66,
+   "ret12": 3.68,
+   "from_high": -8.71,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -366,8 +366,8 @@
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 4.92,
-   "as_at": "2026-12-09",
+   "value": 4.93,
+   "as_at": "2026-12-10",
    "freq": "daily",
    "ago": {
     "value": 4.02,
@@ -381,7 +381,7 @@
     "value": 5.29,
     "date": "2026-09-30"
    },
-   "pct": 97.1,
+   "pct": 97.5,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -438,8 +438,8 @@
      4.93
     ],
     [
-     "2026-12-09",
-     4.92
+     "2026-12-10",
+     4.93
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -447,7 +447,7 @@
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.142,
+   "value": 4.1436,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -516,7 +516,7 @@
     ],
     [
      "2026-12-31",
-     4.142
+     4.1436
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -526,7 +526,7 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-11",
+   "as_at": "2026-12-12",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -597,7 +597,7 @@
      4.85
     ],
     [
-     "2026-12-11",
+     "2026-12-12",
      4.85
     ]
    ],
