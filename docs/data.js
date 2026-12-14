@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-13T20:43:17+00:00",
+ "generated_at": "2026-12-14T21:03:11+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@ window.MARKET_DATA = {
  ],
  "cells": {
   "shares.au": {
-   "value": 8874.8,
-   "as_at": "2026-12-11",
+   "value": 8865.7,
+   "as_at": "2026-12-14",
    "freq": "daily",
    "ago": {
     "value": 8714.2998,
@@ -83,7 +83,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 93.8,
+   "pct": 92.1,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -140,19 +140,19 @@ window.MARKET_DATA = {
      8874.7998
     ],
     [
-     "2026-12-11",
-     8874.8
+     "2026-12-14",
+     8865.7
     ]
    ],
-   "ret12": 1.84,
-   "from_high": -3.52,
+   "ret12": 1.74,
+   "from_high": -3.62,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7066.17,
-   "as_at": "2026-12-11",
+   "value": 6984.57,
+   "as_at": "2026-12-14",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -166,7 +166,7 @@ window.MARKET_DATA = {
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 91.5,
+   "pct": 89.0,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -191,19 +191,19 @@ window.MARKET_DATA = {
      7066.1699
     ],
     [
-     "2026-12-11",
-     7066.17
+     "2026-12-14",
+     6984.57
     ]
    ],
-   "ret12": 2.72,
-   "from_high": -8.07,
+   "ret12": 1.54,
+   "from_high": -9.13,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 146.69,
-   "as_at": "2026-12-11",
+   "value": 144.99,
+   "as_at": "2026-12-14",
    "freq": "daily",
    "ago": {
     "value": 141.49,
@@ -217,7 +217,7 @@ window.MARKET_DATA = {
     "value": 160.68,
     "date": "2026-08-01"
    },
-   "pct": 91.3,
+   "pct": 90.5,
    "since": 2017,
    "n": 121,
    "recent": [
@@ -274,12 +274,12 @@ window.MARKET_DATA = {
      146.69
     ],
     [
-     "2026-12-11",
-     146.69
+     "2026-12-14",
+     144.99
     ]
    ],
-   "ret12": 3.68,
-   "from_high": -8.71,
+   "ret12": 2.47,
+   "from_high": -9.76,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -447,7 +447,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.1436,
+   "value": 4.1379,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -516,7 +516,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.1436
+     4.1379
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -526,7 +526,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-13",
+   "as_at": "2026-12-14",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -597,7 +597,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-13",
+     "2026-12-14",
      4.85
     ]
    ],
