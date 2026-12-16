@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T20:56:47+00:00",
+ "generated_at": "2026-12-16T20:24:18+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,12 +68,12 @@
  ],
  "cells": {
   "shares.au": {
-   "value": 8838.3,
-   "as_at": "2026-12-15",
+   "value": 8721.8,
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
-    "value": 8714.2998,
-    "date": "2025-11-30"
+    "value": 8869.0996,
+    "date": "2025-12-31"
    },
    "low": {
     "value": 5076.7998,
@@ -83,14 +83,10 @@
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 91.3,
+   "pct": 88.0,
    "since": 2016,
    "n": 121,
    "recent": [
-    [
-     "2025-11-30",
-     8714.2998
-    ],
     [
      "2025-12-31",
      8869.0996
@@ -137,22 +133,22 @@
     ],
     [
      "2026-11-30",
-     8874.7998
+     8865.7002
     ],
     [
-     "2026-12-15",
-     8838.3
+     "2026-12-16",
+     8721.8
     ]
    ],
-   "ret12": 1.42,
-   "from_high": -3.92,
+   "ret12": -1.66,
+   "from_high": -5.18,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 6904.0,
-   "as_at": "2026-12-15",
+   "value": 6986.11,
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -166,7 +162,7 @@
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 89.0,
+   "pct": 91.5,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -188,22 +184,22 @@
     ],
     [
      "2026-12-01",
-     7066.1699
+     6984.5801
     ],
     [
-     "2026-12-15",
-     6904.0
+     "2026-12-16",
+     6986.11
     ]
    ],
-   "ret12": 0.37,
-   "from_high": -10.18,
+   "ret12": 1.56,
+   "from_high": -9.11,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 142.46,
-   "as_at": "2026-12-15",
+   "value": 143.82,
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
     "value": 141.49,
@@ -271,15 +267,15 @@
     ],
     [
      "2026-12-01",
-     146.69
+     144.99
     ],
     [
-     "2026-12-15",
-     142.46
+     "2026-12-16",
+     143.82
     ]
    ],
-   "ret12": 0.69,
-   "from_high": -11.34,
+   "ret12": 1.65,
+   "from_high": -10.49,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -366,8 +362,8 @@
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 4.88,
-   "as_at": "2026-12-11",
+   "value": 4.86,
+   "as_at": "2026-12-14",
    "freq": "daily",
    "ago": {
     "value": 4.02,
@@ -381,7 +377,7 @@
     "value": 5.29,
     "date": "2026-09-30"
    },
-   "pct": 96.7,
+   "pct": 96.3,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -438,8 +434,8 @@
      4.93
     ],
     [
-     "2026-12-11",
-     4.88
+     "2026-12-14",
+     4.86
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -447,7 +443,7 @@
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.1279,
+   "value": 4.0569,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -459,7 +455,7 @@
     "date": "2020-07-31"
    },
    "high": {
-    "value": 4.3984,
+    "value": 4.4041,
     "date": "2026-09-30"
    },
    "pct": 96.2,
@@ -504,7 +500,7 @@
     ],
     [
      "2026-09-30",
-     4.3984
+     4.4041
     ],
     [
      "2026-10-31",
@@ -512,11 +508,11 @@
     ],
     [
      "2026-11-30",
-     4.1767
+     4.1086
     ],
     [
      "2026-12-31",
-     4.1279
+     4.0569
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -526,11 +522,11 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-15",
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
     "value": 3.6,
-    "date": "2025-11-30"
+    "date": "2025-12-31"
    },
    "low": {
     "value": 0.1,
@@ -544,10 +540,6 @@
    "since": 2016,
    "n": 121,
    "recent": [
-    [
-     "2025-11-30",
-     3.6
-    ],
     [
      "2025-12-31",
      3.6
@@ -597,7 +589,7 @@
      4.85
     ],
     [
-     "2026-12-15",
+     "2026-12-16",
      4.85
     ]
    ],
@@ -683,7 +675,7 @@
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.7722,
+   "value": 2.8228,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -698,7 +690,7 @@
     "value": 3.9219,
     "date": "2024-05-31"
    },
-   "pct": 75.4,
+   "pct": 77.1,
    "since": 2017,
    "n": 120,
    "recent": [
@@ -744,15 +736,15 @@
     ],
     [
      "2026-10-31",
-     2.7219
+     2.7244
     ],
     [
      "2026-11-30",
-     2.772
+     2.8227
     ],
     [
      "2026-12-31",
-     2.7722
+     2.8228
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
