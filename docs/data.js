@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-16T20:24:18+00:00",
+ "generated_at": "2026-12-17T20:23:58+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@ window.MARKET_DATA = {
  ],
  "cells": {
   "shares.au": {
-   "value": 8721.8,
-   "as_at": "2026-12-16",
+   "value": 8724.4,
+   "as_at": "2026-12-17",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +83,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 88.0,
+   "pct": 88.8,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -133,22 +133,22 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     8865.7002
+     8721.7998
     ],
     [
-     "2026-12-16",
-     8721.8
+     "2026-12-17",
+     8724.4
     ]
    ],
-   "ret12": -1.66,
-   "from_high": -5.18,
+   "ret12": -1.63,
+   "from_high": -5.16,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 6986.11,
-   "as_at": "2026-12-16",
+   "value": 7190.25,
+   "as_at": "2026-12-17",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -184,26 +184,26 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     6984.5801
+     6974.0801
     ],
     [
-     "2026-12-16",
-     6986.11
+     "2026-12-17",
+     7190.25
     ]
    ],
-   "ret12": 1.56,
-   "from_high": -9.11,
+   "ret12": 4.53,
+   "from_high": -6.45,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 143.82,
-   "as_at": "2026-12-16",
+   "value": 147.495,
+   "as_at": "2026-12-17",
    "freq": "daily",
    "ago": {
-    "value": 141.49,
-    "date": "2025-12-01"
+    "value": 145.5,
+    "date": "2026-01-01"
    },
    "low": {
     "value": 60.89,
@@ -213,14 +213,10 @@ window.MARKET_DATA = {
     "value": 160.68,
     "date": "2026-08-01"
    },
-   "pct": 90.5,
+   "pct": 93.0,
    "since": 2017,
    "n": 121,
    "recent": [
-    [
-     "2025-12-01",
-     141.49
-    ],
     [
      "2026-01-01",
      145.5
@@ -267,15 +263,15 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     144.99
+     143.66
     ],
     [
-     "2026-12-16",
-     143.82
+     "2026-12-17",
+     147.495
     ]
    ],
-   "ret12": 1.65,
-   "from_high": -10.49,
+   "ret12": 1.37,
+   "from_high": -8.21,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -362,12 +358,12 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 4.86,
-   "as_at": "2026-12-14",
+   "value": 4.84,
+   "as_at": "2026-12-15",
    "freq": "daily",
    "ago": {
-    "value": 4.02,
-    "date": "2025-11-28"
+    "value": 4.18,
+    "date": "2025-12-31"
    },
    "low": {
     "value": 0.55,
@@ -381,10 +377,6 @@ window.MARKET_DATA = {
    "since": 2016,
    "n": 121,
    "recent": [
-    [
-     "2025-11-28",
-     4.02
-    ],
     [
      "2025-12-31",
      4.18
@@ -434,8 +426,8 @@ window.MARKET_DATA = {
      4.93
     ],
     [
-     "2026-12-14",
-     4.86
+     "2026-12-15",
+     4.84
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -443,7 +435,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0569,
+   "value": 4.0525,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -512,7 +504,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.0569
+     4.0525
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -522,7 +514,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-16",
+   "as_at": "2026-12-17",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -589,7 +581,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-16",
+     "2026-12-17",
      4.85
     ]
    ],
@@ -675,7 +667,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8228,
+   "value": 2.8226,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -690,7 +682,7 @@ window.MARKET_DATA = {
     "value": 3.9219,
     "date": "2024-05-31"
    },
-   "pct": 77.1,
+   "pct": 76.2,
    "since": 2017,
    "n": 120,
    "recent": [
@@ -744,7 +736,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     2.8228
+     2.8226
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
@@ -875,11 +867,11 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/CPIAUCNS"
   },
   "inflation.world": {
-   "value": 3.0414,
+   "value": 3.1725,
    "as_at": "2025-12-31",
    "freq": "annual",
    "ago": {
-    "value": 3.0145,
+    "value": 3.0659,
     "date": "2024-12-31"
    },
    "low": {
@@ -887,7 +879,7 @@ window.MARKET_DATA = {
     "date": "2016-12-31"
    },
    "high": {
-    "value": 8.0028,
+    "value": 8.1606,
     "date": "2022-12-31"
    },
    "pct": 65.0,
@@ -908,11 +900,11 @@ window.MARKET_DATA = {
     ],
     [
      "2021-12-31",
-     3.4677
+     3.4951
     ],
     [
      "2022-12-31",
-     8.0028
+     8.1606
     ],
     [
      "2023-12-31",
@@ -920,11 +912,11 @@ window.MARKET_DATA = {
     ],
     [
      "2024-12-31",
-     3.0145
+     3.0659
     ],
     [
      "2025-12-31",
-     3.0414
+     3.1725
     ]
    ],
    "label": "World consumer price inflation, annual %",
@@ -1022,56 +1014,56 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/GDPC1"
   },
   "gdp.world": {
-   "value": 2.9213,
+   "value": 2.9493,
    "as_at": "2025-12-31",
    "freq": "annual",
    "ago": {
-    "value": 2.9,
+    "value": 2.9831,
     "date": "2024-12-31"
    },
    "low": {
-    "value": -2.8862,
+    "value": -2.873,
     "date": "2020-12-31"
    },
    "high": {
-    "value": 6.4851,
+    "value": 6.4951,
     "date": "2021-12-31"
    },
-   "pct": 55.0,
+   "pct": 45.0,
    "since": 2016,
    "n": 10,
    "recent": [
     [
      "2018-12-31",
-     3.2866
+     3.2947
     ],
     [
      "2019-12-31",
-     2.6803
+     2.6872
     ],
     [
      "2020-12-31",
-     -2.8862
+     -2.873
     ],
     [
      "2021-12-31",
-     6.4851
+     6.4951
     ],
     [
      "2022-12-31",
-     3.44
+     3.4576
     ],
     [
      "2023-12-31",
-     2.8594
+     2.8604
     ],
     [
      "2024-12-31",
-     2.9
+     2.9831
     ],
     [
      "2025-12-31",
-     2.9213
+     2.9493
     ]
    ],
    "label": "World real GDP growth, annual %",
@@ -1233,7 +1225,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/UNRATE"
   },
   "unemployment.world": {
-   "value": 4.7913,
+   "value": 4.7917,
    "as_at": "2025-12-31",
    "freq": "annual",
    "ago": {
@@ -1241,11 +1233,11 @@ window.MARKET_DATA = {
     "date": "2024-12-31"
    },
    "low": {
-    "value": 4.7913,
+    "value": 4.7917,
     "date": "2025-12-31"
    },
    "high": {
-    "value": 6.5877,
+    "value": 6.5875,
     "date": "2020-12-31"
    },
    "pct": 5.0,
@@ -1254,27 +1246,27 @@ window.MARKET_DATA = {
    "recent": [
     [
      "2018-12-31",
-     5.7595
+     5.7592
     ],
     [
      "2019-12-31",
-     5.5885
+     5.5882
     ],
     [
      "2020-12-31",
-     6.5877
+     6.5875
     ],
     [
      "2021-12-31",
-     6.0456
+     6.0453
     ],
     [
      "2022-12-31",
-     5.2346
+     5.2345
     ],
     [
      "2023-12-31",
-     4.8499
+     4.8498
     ],
     [
      "2024-12-31",
@@ -1282,7 +1274,7 @@ window.MARKET_DATA = {
     ],
     [
      "2025-12-31",
-     4.7913
+     4.7917
     ]
    ],
    "label": "World unemployment rate (ILO modelled estimate)",
