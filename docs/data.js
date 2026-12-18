@@ -1,7 +1,9 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-17T20:23:58+00:00",
+ "generated_at": "2026-12-18T20:23:31+00:00",
  "sample": false,
- "failures": [],
+ "failures": [
+  "unemployment.world: not enough history"
+ ],
  "regions": [
   {
    "id": "au",
@@ -68,8 +70,8 @@ window.MARKET_DATA = {
  ],
  "cells": {
   "shares.au": {
-   "value": 8724.4,
-   "as_at": "2026-12-17",
+   "value": 8788.3,
+   "as_at": "2026-12-18",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +85,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 88.8,
+   "pct": 91.3,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -133,22 +135,22 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     8721.7998
+     8724.4004
     ],
     [
-     "2026-12-17",
-     8724.4
+     "2026-12-18",
+     8788.3
     ]
    ],
-   "ret12": -1.63,
-   "from_high": -5.16,
+   "ret12": -0.91,
+   "from_high": -4.46,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7190.25,
-   "as_at": "2026-12-17",
+   "value": 7293.47,
+   "as_at": "2026-12-18",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -184,22 +186,22 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     6974.0801
+     7196.6001
     ],
     [
-     "2026-12-17",
-     7190.25
+     "2026-12-18",
+     7293.47
     ]
    ],
-   "ret12": 4.53,
-   "from_high": -6.45,
+   "ret12": 6.03,
+   "from_high": -5.11,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 147.495,
-   "as_at": "2026-12-17",
+   "value": 149.0,
+   "as_at": "2026-12-18",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -263,26 +265,26 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     143.66
+     147.54
     ],
     [
-     "2026-12-17",
-     147.495
+     "2026-12-18",
+     149.0
     ]
    ],
-   "ret12": 1.37,
-   "from_high": -8.21,
+   "ret12": 2.41,
+   "from_high": -7.27,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
   },
   "bonds.au": {
-   "value": 4.762,
-   "as_at": "2026-12-09",
+   "value": 4.668,
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
-    "value": 4.511,
-    "date": "2025-11-28"
+    "value": 4.74,
+    "date": "2025-12-31"
    },
    "low": {
     "value": 0.755,
@@ -292,14 +294,10 @@ window.MARKET_DATA = {
     "value": 5.344,
     "date": "2026-09-30"
    },
-   "pct": 91.3,
+   "pct": 89.7,
    "since": 2016,
    "n": 121,
    "recent": [
-    [
-     "2025-11-28",
-     4.511
-    ],
     [
      "2025-12-31",
      4.74
@@ -349,8 +347,8 @@ window.MARKET_DATA = {
      4.852
     ],
     [
-     "2026-12-09",
-     4.762
+     "2026-12-16",
+     4.668
     ]
    ],
    "label": "Australian Government 10-year bond yield (RBA; OECD data before 2013)",
@@ -358,8 +356,8 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 4.84,
-   "as_at": "2026-12-15",
+   "value": 4.9,
+   "as_at": "2026-12-16",
    "freq": "daily",
    "ago": {
     "value": 4.18,
@@ -373,7 +371,7 @@ window.MARKET_DATA = {
     "value": 5.29,
     "date": "2026-09-30"
    },
-   "pct": 96.3,
+   "pct": 97.1,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -426,8 +424,8 @@ window.MARKET_DATA = {
      4.93
     ],
     [
-     "2026-12-15",
-     4.84
+     "2026-12-16",
+     4.9
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -435,7 +433,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0525,
+   "value": 4.0571,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -504,7 +502,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.0525
+     4.0571
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -514,7 +512,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-17",
+   "as_at": "2026-12-18",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -581,7 +579,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-17",
+     "2026-12-18",
      4.85
     ]
    ],
@@ -667,7 +665,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8226,
+   "value": 2.8229,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -682,7 +680,7 @@ window.MARKET_DATA = {
     "value": 3.9219,
     "date": "2024-05-31"
    },
-   "pct": 76.2,
+   "pct": 77.1,
    "since": 2017,
    "n": 120,
    "recent": [
@@ -736,7 +734,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     2.8226
+     2.8229
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
@@ -1071,12 +1069,12 @@ window.MARKET_DATA = {
    "url": "https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG?locations=1W"
   },
   "unemployment.au": {
-   "value": 4.9,
-   "as_at": "2026-10-31",
+   "value": 4.8,
+   "as_at": "2026-11-30",
    "freq": "monthly",
    "ago": {
     "value": 4.3,
-    "date": "2025-10-31"
+    "date": "2025-11-30"
    },
    "low": {
     "value": 3.4,
@@ -1090,10 +1088,6 @@ window.MARKET_DATA = {
    "since": 2016,
    "n": 120,
    "recent": [
-    [
-     "2025-10-31",
-     4.3
-    ],
     [
      "2025-11-30",
      4.3
@@ -1141,6 +1135,10 @@ window.MARKET_DATA = {
     [
      "2026-10-31",
      4.9
+    ],
+    [
+     "2026-11-30",
+     4.8
     ]
    ],
    "label": "Unemployment rate, seasonally adjusted",
@@ -1279,7 +1277,8 @@ window.MARKET_DATA = {
    ],
    "label": "World unemployment rate (ILO modelled estimate)",
    "source": "World Bank",
-   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W"
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W",
+   "stale": true
   }
  }
 };
