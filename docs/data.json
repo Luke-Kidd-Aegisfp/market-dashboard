@@ -1,9 +1,7 @@
 {
- "generated_at": "2026-12-19T20:17:04+00:00",
+ "generated_at": "2026-12-20T20:28:23+00:00",
  "sample": false,
- "failures": [
-  "unemployment.world: not enough history"
- ],
+ "failures": [],
  "regions": [
   {
    "id": "au",
@@ -512,7 +510,7 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-19",
+   "as_at": "2026-12-20",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -579,7 +577,7 @@
      4.85
     ],
     [
-     "2026-12-19",
+     "2026-12-20",
      4.85
     ]
    ],
@@ -1277,8 +1275,7 @@
    ],
    "label": "World unemployment rate (ILO modelled estimate)",
    "source": "World Bank",
-   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W",
-   "stale": true
+   "url": "https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=1W"
   }
  }
 }
