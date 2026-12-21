@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-20T20:28:23+00:00",
+ "generated_at": "2026-12-21T20:27:26+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@ window.MARKET_DATA = {
  ],
  "cells": {
   "shares.au": {
-   "value": 8788.3,
-   "as_at": "2026-12-18",
+   "value": 8875.3,
+   "as_at": "2026-12-21",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +83,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 91.3,
+   "pct": 93.8,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -136,19 +136,19 @@ window.MARKET_DATA = {
      8788.2998
     ],
     [
-     "2026-12-18",
-     8788.3
+     "2026-12-21",
+     8875.3
     ]
    ],
-   "ret12": -0.91,
-   "from_high": -4.46,
+   "ret12": 0.07,
+   "from_high": -3.51,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7301.33,
-   "as_at": "2026-12-18",
+   "value": 7343.16,
+   "as_at": "2026-12-21",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -162,7 +162,7 @@ window.MARKET_DATA = {
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 89.0,
+   "pct": 91.5,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -187,19 +187,19 @@ window.MARKET_DATA = {
      7301.3301
     ],
     [
-     "2026-12-18",
-     7301.33
+     "2026-12-21",
+     7343.16
     ]
    ],
-   "ret12": 6.14,
-   "from_high": -5.01,
+   "ret12": 6.75,
+   "from_high": -4.46,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 149.01,
-   "as_at": "2026-12-18",
+   "value": 150.035,
+   "as_at": "2026-12-21",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -266,12 +266,12 @@ window.MARKET_DATA = {
      149.01
     ],
     [
-     "2026-12-18",
-     149.01
+     "2026-12-21",
+     150.035
     ]
    ],
-   "ret12": 2.41,
-   "from_high": -7.26,
+   "ret12": 3.12,
+   "from_high": -6.62,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -431,7 +431,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0721,
+   "value": 4.0756,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -500,7 +500,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.0721
+     4.0756
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -510,7 +510,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-20",
+   "as_at": "2026-12-21",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-20",
+     "2026-12-21",
      4.85
     ]
    ],
@@ -663,7 +663,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8229,
+   "value": 2.8231,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -732,7 +732,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     2.8229
+     2.8231
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
