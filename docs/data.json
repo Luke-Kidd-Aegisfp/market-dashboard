@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T20:30:03+00:00",
+ "generated_at": "2026-12-23T20:26:18+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@
  ],
  "cells": {
   "shares.au": {
-   "value": 8890.6,
-   "as_at": "2026-12-22",
+   "value": 8968.5,
+   "as_at": "2026-12-23",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +83,7 @@
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 94.6,
+   "pct": 96.3,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -133,22 +133,22 @@
     ],
     [
      "2026-11-30",
-     8788.2998
+     8875.2998
     ],
     [
-     "2026-12-22",
-     8890.6
+     "2026-12-23",
+     8968.5
     ]
    ],
-   "ret12": 0.24,
-   "from_high": -3.35,
+   "ret12": 1.12,
+   "from_high": -2.5,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7307.05,
-   "as_at": "2026-12-22",
+   "value": 7363.76,
+   "as_at": "2026-12-23",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -162,7 +162,7 @@
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 91.5,
+   "pct": 93.9,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -184,22 +184,22 @@
     ],
     [
      "2026-12-01",
-     7301.3301
+     7349.1602
     ],
     [
-     "2026-12-22",
-     7307.05
+     "2026-12-23",
+     7363.76
     ]
    ],
-   "ret12": 6.22,
-   "from_high": -4.93,
+   "ret12": 7.05,
+   "from_high": -4.19,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 149.44,
-   "as_at": "2026-12-22",
+   "value": 150.53,
+   "as_at": "2026-12-23",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -263,15 +263,15 @@
     ],
     [
      "2026-12-01",
-     149.01
+     150.14
     ],
     [
-     "2026-12-22",
-     149.44
+     "2026-12-23",
+     150.53
     ]
    ],
-   "ret12": 2.71,
-   "from_high": -7.0,
+   "ret12": 3.46,
+   "from_high": -6.32,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -354,8 +354,8 @@
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 4.98,
-   "as_at": "2026-12-18",
+   "value": 5.02,
+   "as_at": "2026-12-21",
    "freq": "daily",
    "ago": {
     "value": 4.18,
@@ -422,8 +422,8 @@
      4.93
     ],
     [
-     "2026-12-18",
-     4.98
+     "2026-12-21",
+     5.02
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -431,7 +431,7 @@
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0774,
+   "value": 4.088,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -500,7 +500,7 @@
     ],
     [
      "2026-12-31",
-     4.0774
+     4.088
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -510,7 +510,7 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-22",
+   "as_at": "2026-12-23",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@
      4.85
     ],
     [
-     "2026-12-22",
+     "2026-12-23",
      4.85
     ]
    ],
@@ -663,7 +663,7 @@
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8229,
+   "value": 2.8724,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -678,7 +678,7 @@
     "value": 3.9219,
     "date": "2024-05-31"
    },
-   "pct": 77.1,
+   "pct": 77.9,
    "since": 2017,
    "n": 120,
    "recent": [
@@ -732,7 +732,7 @@
     ],
     [
      "2026-12-31",
-     2.8229
+     2.8724
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
@@ -965,7 +965,7 @@
    "url": "https://www.rba.gov.au/statistics/tables/#output-and-income"
   },
   "gdp.us": {
-   "value": 2.2902,
+   "value": 2.2826,
    "as_at": "2026-09-30",
    "freq": "quarterly",
    "ago": {
@@ -1002,7 +1002,7 @@
     ],
     [
      "2026-09-30",
-     2.2902
+     2.2826
     ]
    ],
    "label": "Real GDP, year-ended % change (calculated)",
