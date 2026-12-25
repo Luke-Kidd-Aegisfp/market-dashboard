@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-24T20:27:19+00:00",
+ "generated_at": "2026-12-25T20:26:01+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -83,7 +83,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 97.9,
+   "pct": 97.1,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -133,7 +133,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     8968.5
+     9026.9004
     ],
     [
      "2026-12-24",
@@ -162,7 +162,7 @@ window.MARKET_DATA = {
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 93.9,
+   "pct": 91.5,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -184,7 +184,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     7378.4399
+     7430.9302
     ],
     [
      "2026-12-24",
@@ -263,7 +263,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     150.76
+     151.95
     ],
     [
      "2026-12-24",
@@ -510,7 +510,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-24",
+   "as_at": "2026-12-25",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-24",
+     "2026-12-25",
      4.85
     ]
    ],
