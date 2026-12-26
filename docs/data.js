@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-25T20:26:01+00:00",
+ "generated_at": "2026-12-26T20:18:05+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -510,7 +510,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-25",
+   "as_at": "2026-12-26",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-25",
+     "2026-12-26",
      4.85
     ]
    ],
