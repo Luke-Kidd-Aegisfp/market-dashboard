@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-27T20:18:26+00:00",
+ "generated_at": "2026-12-28T20:26:14+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -147,8 +147,8 @@ window.MARKET_DATA = {
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7430.93,
-   "as_at": "2026-12-24",
+   "value": 7421.48,
+   "as_at": "2026-12-28",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -187,19 +187,19 @@ window.MARKET_DATA = {
      7430.9302
     ],
     [
-     "2026-12-24",
-     7430.93
+     "2026-12-28",
+     7421.48
     ]
    ],
-   "ret12": 8.03,
-   "from_high": -3.32,
+   "ret12": 7.89,
+   "from_high": -3.44,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 151.95,
-   "as_at": "2026-12-24",
+   "value": 151.395,
+   "as_at": "2026-12-28",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -213,7 +213,7 @@ window.MARKET_DATA = {
     "value": 160.68,
     "date": "2026-08-01"
    },
-   "pct": 94.6,
+   "pct": 92.1,
    "since": 2017,
    "n": 121,
    "recent": [
@@ -266,12 +266,12 @@ window.MARKET_DATA = {
      151.95
     ],
     [
-     "2026-12-24",
-     151.95
+     "2026-12-28",
+     151.395
     ]
    ],
-   "ret12": 4.43,
-   "from_high": -5.43,
+   "ret12": 4.05,
+   "from_high": -5.78,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -431,7 +431,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0906,
+   "value": 4.0914,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -500,7 +500,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.0906
+     4.0914
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -510,7 +510,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-27",
+   "as_at": "2026-12-28",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-27",
+     "2026-12-28",
      4.85
     ]
    ],
