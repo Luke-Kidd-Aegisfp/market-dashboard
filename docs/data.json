@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T20:26:14+00:00",
+ "generated_at": "2026-12-29T20:30:37+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@
  ],
  "cells": {
   "shares.au": {
-   "value": 9026.9,
-   "as_at": "2026-12-24",
+   "value": 9078.0,
+   "as_at": "2026-12-29",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +83,7 @@
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 97.1,
+   "pct": 98.8,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -136,19 +136,19 @@
      9026.9004
     ],
     [
-     "2026-12-24",
-     9026.9
+     "2026-12-29",
+     9078.0
     ]
    ],
-   "ret12": 1.78,
-   "from_high": -1.87,
+   "ret12": 2.36,
+   "from_high": -1.31,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7421.48,
-   "as_at": "2026-12-28",
+   "value": 7393.66,
+   "as_at": "2026-12-29",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -187,19 +187,19 @@
      7430.9302
     ],
     [
-     "2026-12-28",
-     7421.48
+     "2026-12-29",
+     7393.66
     ]
    ],
-   "ret12": 7.89,
-   "from_high": -3.44,
+   "ret12": 7.48,
+   "from_high": -3.81,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 151.395,
-   "as_at": "2026-12-28",
+   "value": 150.91,
+   "as_at": "2026-12-29",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -266,19 +266,19 @@
      151.95
     ],
     [
-     "2026-12-28",
-     151.395
+     "2026-12-29",
+     150.91
     ]
    ],
-   "ret12": 4.05,
-   "from_high": -5.78,
+   "ret12": 3.72,
+   "from_high": -6.08,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
   },
   "bonds.au": {
-   "value": 4.668,
-   "as_at": "2026-12-16",
+   "value": 4.823,
+   "as_at": "2026-12-23",
    "freq": "daily",
    "ago": {
     "value": 4.74,
@@ -292,7 +292,7 @@
     "value": 5.344,
     "date": "2026-09-30"
    },
-   "pct": 89.7,
+   "pct": 92.1,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -345,8 +345,8 @@
      4.852
     ],
     [
-     "2026-12-16",
-     4.668
+     "2026-12-23",
+     4.823
     ]
    ],
    "label": "Australian Government 10-year bond yield (RBA; OECD data before 2013)",
@@ -354,8 +354,8 @@
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 5.02,
-   "as_at": "2026-12-22",
+   "value": 5.04,
+   "as_at": "2026-12-24",
    "freq": "daily",
    "ago": {
     "value": 4.18,
@@ -422,8 +422,8 @@
      4.93
     ],
     [
-     "2026-12-22",
-     5.02
+     "2026-12-24",
+     5.04
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -431,7 +431,7 @@
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.0914,
+   "value": 4.1221,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -446,7 +446,7 @@
     "value": 4.4041,
     "date": "2026-09-30"
    },
-   "pct": 96.2,
+   "pct": 97.1,
    "since": 2017,
    "n": 120,
    "recent": [
@@ -500,7 +500,7 @@
     ],
     [
      "2026-12-31",
-     4.0914
+     4.1221
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -510,7 +510,7 @@
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-28",
+   "as_at": "2026-12-29",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@
      4.85
     ],
     [
-     "2026-12-28",
+     "2026-12-29",
      4.85
     ]
    ],
@@ -663,7 +663,7 @@
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8726,
+   "value": 2.8727,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -732,7 +732,7 @@
     ],
     [
      "2026-12-31",
-     2.8726
+     2.8727
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
