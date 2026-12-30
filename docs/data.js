@@ -1,5 +1,5 @@
 window.MARKET_DATA = {
- "generated_at": "2026-12-29T20:30:37+00:00",
+ "generated_at": "2026-12-30T23:44:09+00:00",
  "sample": false,
  "failures": [],
  "regions": [
@@ -68,8 +68,8 @@ window.MARKET_DATA = {
  ],
  "cells": {
   "shares.au": {
-   "value": 9078.0,
-   "as_at": "2026-12-29",
+   "value": 9017.5,
+   "as_at": "2026-12-30",
    "freq": "daily",
    "ago": {
     "value": 8869.0996,
@@ -83,7 +83,7 @@ window.MARKET_DATA = {
     "value": 9198.5996,
     "date": "2026-01-31"
    },
-   "pct": 98.8,
+   "pct": 97.1,
    "since": 2016,
    "n": 121,
    "recent": [
@@ -133,22 +133,22 @@ window.MARKET_DATA = {
     ],
     [
      "2026-11-30",
-     9026.9004
+     9078.0
     ],
     [
-     "2026-12-29",
-     9078.0
+     "2026-12-30",
+     9017.5
     ]
    ],
-   "ret12": 2.36,
-   "from_high": -1.31,
+   "ret12": 1.67,
+   "from_high": -1.97,
    "label": "S&P/ASX 200",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EAXJO/"
   },
   "shares.us": {
-   "value": 7393.66,
-   "as_at": "2026-12-29",
+   "value": 7331.44,
+   "as_at": "2026-12-30",
    "freq": "daily",
    "ago": {
     "value": 6878.8799,
@@ -162,7 +162,7 @@ window.MARKET_DATA = {
     "value": 7686.1401,
     "date": "2026-06-01"
    },
-   "pct": 91.5,
+   "pct": 89.0,
    "since": 2017,
    "n": 41,
    "recent": [
@@ -184,22 +184,22 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     7430.9302
+     7393.3999
     ],
     [
-     "2026-12-29",
-     7393.66
+     "2026-12-30",
+     7331.44
     ]
    ],
-   "ret12": 7.48,
-   "from_high": -3.81,
+   "ret12": 6.58,
+   "from_high": -4.61,
    "label": "S&P 500",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/%5EGSPC/"
   },
   "shares.world": {
-   "value": 150.91,
-   "as_at": "2026-12-29",
+   "value": 149.88,
+   "as_at": "2026-12-30",
    "freq": "daily",
    "ago": {
     "value": 145.5,
@@ -263,15 +263,15 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-01",
-     151.95
+     150.9
     ],
     [
-     "2026-12-29",
-     150.91
+     "2026-12-30",
+     149.88
     ]
    ],
-   "ret12": 3.72,
-   "from_high": -6.08,
+   "ret12": 3.01,
+   "from_high": -6.72,
    "label": "MSCI ACWI, tracked by the iShares ACWI ETF (USD, from 2008)",
    "source": "Yahoo Finance (unofficial feed)",
    "url": "https://finance.yahoo.com/quote/ACWI/"
@@ -354,8 +354,8 @@ window.MARKET_DATA = {
    "url": "https://www.rba.gov.au/statistics/tables/#interest-rates"
   },
   "bonds.us": {
-   "value": 5.04,
-   "as_at": "2026-12-24",
+   "value": 5.07,
+   "as_at": "2026-12-29",
    "freq": "daily",
    "ago": {
     "value": 4.18,
@@ -422,8 +422,8 @@ window.MARKET_DATA = {
      4.93
     ],
     [
-     "2026-12-24",
-     5.04
+     "2026-12-29",
+     5.07
     ]
    ],
    "label": "US Treasury 10-year constant maturity yield",
@@ -431,7 +431,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/DGS10"
   },
   "bonds.world": {
-   "value": 4.1221,
+   "value": 4.1319,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -500,7 +500,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     4.1221
+     4.1319
     ]
    ],
    "label": "Unweighted average of 10-year government yields: US, euro area, UK, Japan, Canada, Australia",
@@ -510,7 +510,7 @@ window.MARKET_DATA = {
   },
   "cash.au": {
    "value": 4.85,
-   "as_at": "2026-12-29",
+   "as_at": "2026-12-30",
    "freq": "daily",
    "ago": {
     "value": 3.6,
@@ -577,7 +577,7 @@ window.MARKET_DATA = {
      4.85
     ],
     [
-     "2026-12-29",
+     "2026-12-30",
      4.85
     ]
    ],
@@ -663,7 +663,7 @@ window.MARKET_DATA = {
    "url": "https://fred.stlouisfed.org/series/FEDFUNDS"
   },
   "cash.world": {
-   "value": 2.8727,
+   "value": 2.8725,
    "as_at": "2026-12-31",
    "freq": "monthly",
    "ago": {
@@ -732,7 +732,7 @@ window.MARKET_DATA = {
     ],
     [
      "2026-12-31",
-     2.8727
+     2.8725
     ]
    ],
    "label": "Average policy or overnight rate of five major central banks",
